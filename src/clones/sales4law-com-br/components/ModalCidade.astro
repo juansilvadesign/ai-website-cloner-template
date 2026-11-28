@@ -1,0 +1,17 @@
+---
+// Sales for Law — ModalCidade. Markup verbatim from sales4law.com.br (ids/classes are site.js hooks).
+---
+
+<dialog class="modal" id="modal-cidade" aria-labelledby="modal-titulo">
+  <form class="modal__caixa" id="form-cidade" method="dialog" novalidate>
+    <button class="modal__fechar" type="button" data-fechar aria-label="Fechar">×</button>
+    <h2 id="modal-titulo">Vamos ver a sua cidade.</h2>
+    <p>Se ela estiver livre, você fica com a vaga da próxima turma.</p>
+    <label>Seu nome<input name="nome" type="text" autocomplete="name" required></label>
+    <label>Cidade e estado do escritório<input name="cidade" type="text" autocomplete="address-level2" placeholder="Ex.: Ribeirão Preto, SP" required></label>
+    <label>Seu WhatsApp<input name="whats" type="tel" autocomplete="tel" inputmode="tel" placeholder="(11) 90000-0000" required></label>
+    <p class="modal__erro" id="modal-erro" role="alert"></p>
+    <button class="btn btn--red btn--lg" type="submit" id="modal-enviar">Enviar pedido</button>
+    <small class="modal__rodape" id="modal-rodape">Abre o seu e-mail com o pedido pronto para sales4law@gmail.com.</small>
+  </form>
+</dialog>

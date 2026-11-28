@@ -1,0 +1,699 @@
+{
+  "schemaVersion": 1,
+  "format": "od-design-tokens/v1",
+  "contract": "TOKEN_SCHEMA",
+  "generatedAt": "2026-11-28T16:15:16.022Z",
+  "source": {
+    "tokensCss": "tokens.css",
+    "tokenContractReport": "source/token-contract.report.json"
+  },
+  "summary": {
+    "total": 56,
+    "byConfidence": {
+      "high": 36,
+      "alias": 2,
+      "derived": 5,
+      "fallback": 13
+    },
+    "byLayer": {
+      "A1-identity": 8,
+      "B-slot": 4,
+      "A2": 26,
+      "A1-structure": 18
+    }
+  },
+  "tokens": [
+    {
+      "name": "--bg",
+      "value": "#111111",
+      "type": "color",
+      "layer": "A1-identity",
+      "confidence": "high",
+      "reason": "Dark sections sit on near-black ink.",
+      "sources": [
+        "site.css :root --ink:#111111; body{background:var(--ink)}",
+        "tokens.css:8"
+      ]
+    },
+    {
+      "name": "--surface",
+      "value": "#F2EFEA",
+      "type": "color",
+      "layer": "A1-identity",
+      "confidence": "high",
+      "reason": "Light 'claro' sections alternate on warm paper.",
+      "sources": [
+        "site.css :root --paper; .claro{background:var(--paper)}",
+        "tokens.css:9"
+      ]
+    },
+    {
+      "name": "--surface-warm",
+      "value": "var(--surface)",
+      "type": "color",
+      "layer": "B-slot",
+      "confidence": "alias",
+      "reason": "B-slot aliased to sibling (Tertiary surface tier (kami warm-sand).)",
+      "sources": [
+        "token-schema.ts",
+        "tokens.css:10"
+      ]
+    },
+    {
+      "name": "--fg",
+      "value": "#F2EFEA",
+      "type": "color",
+      "layer": "A1-identity",
+      "confidence": "high",
+      "reason": "Primary text on dark is paper.",
+      "sources": [
+        "site.css :root --txt:var(--paper)",
+        "tokens.css:13"
+      ]
+    },
+    {
+      "name": "--fg-2",
+      "value": "rgba(242,239,234,.68)",
+      "type": "color",
+      "layer": "B-slot",
+      "confidence": "high",
+      "reason": "Secondary copy.",
+      "sources": [
+        "site.css :root --txt-dim",
+        "tokens.css:14"
+      ]
+    },
+    {
+      "name": "--muted",
+      "value": "rgba(242,239,234,.56)",
+      "type": "color",
+      "layer": "A1-identity",
+      "confidence": "high",
+      "reason": "Faint labels and footnotes.",
+      "sources": [
+        "site.css :root --txt-faint",
+        "tokens.css:15"
+      ]
+    },
+    {
+      "name": "--meta",
+      "value": "var(--muted)",
+      "type": "color",
+      "layer": "B-slot",
+      "confidence": "alias",
+      "reason": "B-slot aliased to sibling (Tertiary FG / metadata tier (kami stone).)",
+      "sources": [
+        "token-schema.ts",
+        "tokens.css:16"
+      ]
+    },
+    {
+      "name": "--border",
+      "value": "#6B6B6B",
+      "type": "color",
+      "layer": "A1-identity",
+      "confidence": "derived",
+      "reason": "Neutral gray for strong edges and disabled text.",
+      "sources": [
+        "site.css :root --gray",
+        "tokens.css:19"
+      ]
+    },
+    {
+      "name": "--border-soft",
+      "value": "rgba(242,239,234,.12)",
+      "type": "color",
+      "layer": "B-slot",
+      "confidence": "high",
+      "reason": "Hairlines on dark.",
+      "sources": [
+        "site.css :root --line",
+        "tokens.css:20"
+      ]
+    },
+    {
+      "name": "--accent",
+      "value": "#E3170A",
+      "type": "color",
+      "layer": "A1-identity",
+      "confidence": "high",
+      "reason": "One signal red: CTA, highlights, focus.",
+      "sources": [
+        "site.css :root --red; .btn--red{background:var(--red)}",
+        "tokens.css:23"
+      ]
+    },
+    {
+      "name": "--accent-on",
+      "value": "#ffffff",
+      "type": "color",
+      "layer": "A2",
+      "confidence": "high",
+      "reason": "Text on the red CTA.",
+      "sources": [
+        "site.css .btn--red{color:#fff}",
+        "tokens.css:24"
+      ]
+    },
+    {
+      "name": "--accent-hover",
+      "value": "color-mix(in oklab, var(--accent), black 8%)",
+      "type": "color",
+      "layer": "A2",
+      "confidence": "fallback",
+      "reason": "OpenDesign A2 default (Hover state for elements using --accent as bg.)",
+      "sources": [
+        "_schema/defaults.css",
+        "tokens.css:25"
+      ]
+    },
+    {
+      "name": "--accent-active",
+      "value": "color-mix(in oklab, var(--accent), black 14%)",
+      "type": "color",
+      "layer": "A2",
+      "confidence": "fallback",
+      "reason": "OpenDesign A2 default (Active state for elements using --accent as bg.)",
+      "sources": [
+        "_schema/defaults.css",
+        "tokens.css:26"
+      ]
+    },
+    {
+      "name": "--success",
+      "value": "#16a34a",
+      "type": "color",
+      "layer": "A2",
+      "confidence": "fallback",
+      "reason": "OpenDesign A2 default (Success state.)",
+      "sources": [
+        "_schema/defaults.css",
+        "tokens.css:29"
+      ]
+    },
+    {
+      "name": "--warn",
+      "value": "#eab308",
+      "type": "color",
+      "layer": "A2",
+      "confidence": "fallback",
+      "reason": "OpenDesign A2 default (Warning state.)",
+      "sources": [
+        "_schema/defaults.css",
+        "tokens.css:30"
+      ]
+    },
+    {
+      "name": "--danger",
+      "value": "#9B0D0D",
+      "type": "color",
+      "layer": "A2",
+      "confidence": "derived",
+      "reason": "Deep red; also used for error/negated states.",
+      "sources": [
+        "site.css :root --red-deep",
+        "tokens.css:31"
+      ]
+    },
+    {
+      "name": "--font-display",
+      "value": "\"PJS\", \"PJS-fb\", ui-sans-serif, system-ui, sans-serif",
+      "type": "fontFamily",
+      "layer": "A1-identity",
+      "confidence": "high",
+      "reason": "One family; display is the 800 italic cut.",
+      "sources": [
+        "site.css :root --f; @font-face PJS (Plus Jakarta Sans variable 200–800, roman+italic)",
+        "tokens.css:34"
+      ]
+    },
+    {
+      "name": "--font-body",
+      "value": "\"PJS\", \"PJS-fb\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+      "type": "fontFamily",
+      "layer": "A1-identity",
+      "confidence": "high",
+      "reason": "Body uses the same variable face.",
+      "sources": [
+        "site.css :root --f; body{font-family:var(--f)}",
+        "tokens.css:35"
+      ]
+    },
+    {
+      "name": "--font-mono",
+      "value": "ui-monospace, \"SF Mono\", \"JetBrains Mono\", Menlo, Monaco, Consolas, monospace",
+      "type": "fontFamily",
+      "layer": "A2",
+      "confidence": "fallback",
+      "reason": "OpenDesign A2 default (Monospace font stack — used by kbd, code, tabular metrics.)",
+      "sources": [
+        "_schema/defaults.css",
+        "tokens.css:36"
+      ]
+    },
+    {
+      "name": "--text-xs",
+      "value": ".7rem",
+      "type": "dimension",
+      "layer": "A1-structure",
+      "confidence": "high",
+      "reason": "Micro labels.",
+      "sources": [
+        "site.css font-size:.7rem (6 uses)",
+        "tokens.css:39"
+      ]
+    },
+    {
+      "name": "--text-sm",
+      "value": ".88rem",
+      "type": "dimension",
+      "layer": "A1-structure",
+      "confidence": "high",
+      "reason": "Small UI text.",
+      "sources": [
+        "site.css font-size:.88rem (6 uses)",
+        "tokens.css:40"
+      ]
+    },
+    {
+      "name": "--text-base",
+      "value": "17px",
+      "type": "dimension",
+      "layer": "A1-structure",
+      "confidence": "high",
+      "reason": "Body size.",
+      "sources": [
+        "site.css body{font-size:17px}",
+        "tokens.css:41"
+      ]
+    },
+    {
+      "name": "--text-lg",
+      "value": "clamp(1.25rem,1.8vw,1.6rem)",
+      "type": "dimension",
+      "layer": "A1-structure",
+      "confidence": "high",
+      "reason": "Subtitles.",
+      "sources": [
+        "site.css .subtitulo",
+        "tokens.css:42"
+      ]
+    },
+    {
+      "name": "--text-xl",
+      "value": "2rem",
+      "type": "dimension",
+      "layer": "A1-structure",
+      "confidence": "high",
+      "reason": "Card/modal headings.",
+      "sources": [
+        "site.css h2{font-size:2rem}",
+        "tokens.css:43"
+      ]
+    },
+    {
+      "name": "--text-2xl",
+      "value": "clamp(2.3rem,5.4vw,5.6rem)",
+      "type": "dimension",
+      "layer": "A1-structure",
+      "confidence": "high",
+      "reason": "Section titles.",
+      "sources": [
+        "site.css .titulo-secao",
+        "tokens.css:44"
+      ]
+    },
+    {
+      "name": "--text-3xl",
+      "value": "clamp(2.75rem,5.5vw,6.6rem)",
+      "type": "dimension",
+      "layer": "A1-structure",
+      "confidence": "high",
+      "reason": "Hero title.",
+      "sources": [
+        "site.css .hero__titulo",
+        "tokens.css:45"
+      ]
+    },
+    {
+      "name": "--text-4xl",
+      "value": "clamp(2.75rem,5.5vw,6.6rem)",
+      "type": "dimension",
+      "layer": "A1-structure",
+      "confidence": "derived",
+      "reason": "No larger display size exists than the hero title; reused as the top step.",
+      "sources": [
+        "site.css .hero__titulo",
+        "tokens.css:46"
+      ]
+    },
+    {
+      "name": "--leading-body",
+      "value": "1.6",
+      "type": "number",
+      "layer": "A1-structure",
+      "confidence": "high",
+      "reason": "Body leading.",
+      "sources": [
+        "site.css body{line-height:1.6}",
+        "tokens.css:49"
+      ]
+    },
+    {
+      "name": "--leading-tight",
+      "value": ".93",
+      "type": "number",
+      "layer": "A1-structure",
+      "confidence": "high",
+      "reason": "Display set tight.",
+      "sources": [
+        "site.css .hero__titulo{line-height:.93}",
+        "tokens.css:50"
+      ]
+    },
+    {
+      "name": "--tracking-display",
+      "value": "-.052em",
+      "type": "dimension",
+      "layer": "A1-structure",
+      "confidence": "high",
+      "reason": "Display tracked tightly negative.",
+      "sources": [
+        "site.css .hero__titulo{letter-spacing:-.052em}",
+        "tokens.css:51"
+      ]
+    },
+    {
+      "name": "--space-1",
+      "value": "4px",
+      "type": "dimension",
+      "layer": "A2",
+      "confidence": "fallback",
+      "reason": "OpenDesign A2 default (Base spacing — 4px tier.)",
+      "sources": [
+        "_schema/defaults.css",
+        "tokens.css:54"
+      ]
+    },
+    {
+      "name": "--space-2",
+      "value": "10px",
+      "type": "dimension",
+      "layer": "A2",
+      "confidence": "high",
+      "reason": "Inline gaps.",
+      "sources": [
+        "site.css .btn{gap:10px}",
+        "tokens.css:55"
+      ]
+    },
+    {
+      "name": "--space-3",
+      "value": "12px",
+      "type": "dimension",
+      "layer": "A2",
+      "confidence": "fallback",
+      "reason": "OpenDesign A2 default (Base spacing — 12px tier.)",
+      "sources": [
+        "_schema/defaults.css",
+        "tokens.css:56"
+      ]
+    },
+    {
+      "name": "--space-4",
+      "value": "14px",
+      "type": "dimension",
+      "layer": "A2",
+      "confidence": "high",
+      "reason": "Control padding.",
+      "sources": [
+        "site.css .btn{padding:14px 24px}",
+        "tokens.css:57"
+      ]
+    },
+    {
+      "name": "--space-5",
+      "value": "20px",
+      "type": "dimension",
+      "layer": "A2",
+      "confidence": "fallback",
+      "reason": "OpenDesign A2 default (Base spacing — 20px tier.)",
+      "sources": [
+        "_schema/defaults.css",
+        "tokens.css:58"
+      ]
+    },
+    {
+      "name": "--space-6",
+      "value": "24px",
+      "type": "dimension",
+      "layer": "A2",
+      "confidence": "high",
+      "reason": "Control side padding.",
+      "sources": [
+        "site.css .btn{padding:14px 24px}",
+        "tokens.css:59"
+      ]
+    },
+    {
+      "name": "--space-8",
+      "value": "28px",
+      "type": "dimension",
+      "layer": "A2",
+      "confidence": "high",
+      "reason": "Title spacing.",
+      "sources": [
+        "site.css .hero__titulo{margin-bottom:28px}",
+        "tokens.css:60"
+      ]
+    },
+    {
+      "name": "--space-12",
+      "value": "48px",
+      "type": "dimension",
+      "layer": "A2",
+      "confidence": "fallback",
+      "reason": "OpenDesign A2 default (Base spacing — 48px tier.)",
+      "sources": [
+        "_schema/defaults.css",
+        "tokens.css:61"
+      ]
+    },
+    {
+      "name": "--section-y-desktop",
+      "value": "200px",
+      "type": "dimension",
+      "layer": "A1-structure",
+      "confidence": "high",
+      "reason": "Section rhythm upper bound.",
+      "sources": [
+        "site.css padding:clamp(100px,14vw,200px) 0",
+        "tokens.css:64"
+      ]
+    },
+    {
+      "name": "--section-y-tablet",
+      "value": "140px",
+      "type": "dimension",
+      "layer": "A1-structure",
+      "confidence": "derived",
+      "reason": "Derived midpoint of the clamp.",
+      "sources": [
+        "site.css clamp(100px,14vw,200px) at ~1000px",
+        "tokens.css:65"
+      ]
+    },
+    {
+      "name": "--section-y-phone",
+      "value": "100px",
+      "type": "dimension",
+      "layer": "A1-structure",
+      "confidence": "high",
+      "reason": "Clamp floor.",
+      "sources": [
+        "site.css clamp(100px,14vw,200px) floor",
+        "tokens.css:66"
+      ]
+    },
+    {
+      "name": "--radius-sm",
+      "value": "8px",
+      "type": "dimension",
+      "layer": "A2",
+      "confidence": "fallback",
+      "reason": "OpenDesign A2 default (Small radius — buttons, inputs, chips.)",
+      "sources": [
+        "_schema/defaults.css",
+        "tokens.css:69"
+      ]
+    },
+    {
+      "name": "--radius-md",
+      "value": "20px",
+      "type": "dimension",
+      "layer": "A2",
+      "confidence": "high",
+      "reason": "Cards.",
+      "sources": [
+        "site.css :root --r-md",
+        "tokens.css:70"
+      ]
+    },
+    {
+      "name": "--radius-lg",
+      "value": "28px",
+      "type": "dimension",
+      "layer": "A2",
+      "confidence": "high",
+      "reason": "Large panels.",
+      "sources": [
+        "site.css :root --r-lg",
+        "tokens.css:71"
+      ]
+    },
+    {
+      "name": "--radius-pill",
+      "value": "999px",
+      "type": "dimension",
+      "layer": "A2",
+      "confidence": "high",
+      "reason": "Pill buttons.",
+      "sources": [
+        "site.css .btn{border-radius:999px}",
+        "tokens.css:72"
+      ]
+    },
+    {
+      "name": "--elev-flat",
+      "value": "none",
+      "type": "shadow",
+      "layer": "A2",
+      "confidence": "fallback",
+      "reason": "OpenDesign A2 default (No elevation.)",
+      "sources": [
+        "_schema/defaults.css",
+        "tokens.css:75"
+      ]
+    },
+    {
+      "name": "--elev-ring",
+      "value": "0 0 0 1px var(--border)",
+      "type": "shadow",
+      "layer": "A2",
+      "confidence": "fallback",
+      "reason": "OpenDesign A2 default (Hairline ring (1px box-shadow border).)",
+      "sources": [
+        "_schema/defaults.css",
+        "tokens.css:76"
+      ]
+    },
+    {
+      "name": "--elev-raised",
+      "value": "0 12px 34px -12px #e3170abf, inset 0 1px #ffffff61, inset 0 -2px #0000002e",
+      "type": "shadow",
+      "layer": "A2",
+      "confidence": "high",
+      "reason": "Glowing red CTA.",
+      "sources": [
+        "site.css .btn--red",
+        "tokens.css:77"
+      ]
+    },
+    {
+      "name": "--focus-ring",
+      "value": "0 0 0 2px #E3170A",
+      "type": "shadow",
+      "layer": "A2",
+      "confidence": "high",
+      "reason": "Red 2px focus outline.",
+      "sources": [
+        "site.css :focus-visible{outline:2px solid var(--red)}",
+        "tokens.css:80"
+      ]
+    },
+    {
+      "name": "--motion-fast",
+      "value": "150ms",
+      "type": "duration",
+      "layer": "A2",
+      "confidence": "fallback",
+      "reason": "OpenDesign A2 default (Hover / micro-state duration.)",
+      "sources": [
+        "_schema/defaults.css",
+        "tokens.css:83"
+      ]
+    },
+    {
+      "name": "--motion-base",
+      "value": "500ms",
+      "type": "duration",
+      "layer": "A2",
+      "confidence": "high",
+      "reason": "Standard transform duration.",
+      "sources": [
+        "site.css .btn{transition:transform .5s var(--ease)}",
+        "tokens.css:84"
+      ]
+    },
+    {
+      "name": "--ease-standard",
+      "value": "cubic-bezier(.22,1,.36,1)",
+      "type": "cubicBezier",
+      "layer": "A2",
+      "confidence": "high",
+      "reason": "Expo-out ease used everywhere.",
+      "sources": [
+        "site.css :root --ease",
+        "tokens.css:85"
+      ]
+    },
+    {
+      "name": "--container-max",
+      "value": "1320px",
+      "type": "dimension",
+      "layer": "A1-structure",
+      "confidence": "high",
+      "reason": ".wrap max width.",
+      "sources": [
+        "site.css :root --max",
+        "tokens.css:88"
+      ]
+    },
+    {
+      "name": "--container-gutter-desktop",
+      "value": "88px",
+      "type": "dimension",
+      "layer": "A1-structure",
+      "confidence": "high",
+      "reason": "Gutter ceiling.",
+      "sources": [
+        "site.css :root --gutter:clamp(16px,5vw,88px)",
+        "tokens.css:89"
+      ]
+    },
+    {
+      "name": "--container-gutter-tablet",
+      "value": "38px",
+      "type": "dimension",
+      "layer": "A1-structure",
+      "confidence": "derived",
+      "reason": "5vw at 768px.",
+      "sources": [
+        "site.css clamp(16px,5vw,88px) at 768px",
+        "tokens.css:90"
+      ]
+    },
+    {
+      "name": "--container-gutter-phone",
+      "value": "16px",
+      "type": "dimension",
+      "layer": "A1-structure",
+      "confidence": "high",
+      "reason": "Gutter floor.",
+      "sources": [
+        "site.css clamp floor",
+        "tokens.css:91"
+      ]
+    }
+  ]
+}

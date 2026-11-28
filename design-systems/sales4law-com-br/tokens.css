@@ -1,0 +1,93 @@
+/* Sales for Law — tokens.css
+ * Emitted by scripts/emit-design-system.ts from source/tokens.source.json.
+ * Declares every OpenDesign TOKEN_SCHEMA slot (56). Edit the
+ * source artifact and re-emit; do not hand-edit derived files. */
+
+:root {
+  /* ─── Surface ─────────────────────────────────────────────────── */
+  --bg:                       #111111;
+  --surface:                  #F2EFEA;
+  --surface-warm:             var(--surface);
+
+  /* ─── Foreground ──────────────────────────────────────────────── */
+  --fg:                       #F2EFEA;
+  --fg-2:                     rgba(242,239,234,.68);
+  --muted:                    rgba(242,239,234,.56);
+  --meta:                     var(--muted);
+
+  /* ─── Border ──────────────────────────────────────────────────── */
+  --border:                   #6B6B6B;
+  --border-soft:              rgba(242,239,234,.12);
+
+  /* ─── Accent ──────────────────────────────────────────────────── */
+  --accent:                   #E3170A;
+  --accent-on:                #ffffff;
+  --accent-hover:             color-mix(in oklab, var(--accent), black 8%);
+  --accent-active:            color-mix(in oklab, var(--accent), black 14%);
+
+  /* ─── Semantic ────────────────────────────────────────────────── */
+  --success:                  #16a34a;
+  --warn:                     #eab308;
+  --danger:                   #9B0D0D;
+
+  /* ─── Typography — fonts ──────────────────────────────────────── */
+  --font-display:             "PJS", "PJS-fb", ui-sans-serif, system-ui, sans-serif;
+  --font-body:                "PJS", "PJS-fb", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-mono:                ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Monaco, Consolas, monospace;
+
+  /* ─── Typography — scale ──────────────────────────────────────── */
+  --text-xs:                  .7rem;
+  --text-sm:                  .88rem;
+  --text-base:                17px;
+  --text-lg:                  clamp(1.25rem,1.8vw,1.6rem);
+  --text-xl:                  2rem;
+  --text-2xl:                 clamp(2.3rem,5.4vw,5.6rem);
+  --text-3xl:                 clamp(2.75rem,5.5vw,6.6rem);
+  --text-4xl:                 clamp(2.75rem,5.5vw,6.6rem);
+
+  /* ─── Typography — leading & tracking ─────────────────────────── */
+  --leading-body:             1.6;
+  --leading-tight:            .93;
+  --tracking-display:         -.052em;
+
+  /* ─── Spacing ─────────────────────────────────────────────────── */
+  --space-1:                  4px;
+  --space-2:                  10px;
+  --space-3:                  12px;
+  --space-4:                  14px;
+  --space-5:                  20px;
+  --space-6:                  24px;
+  --space-8:                  28px;
+  --space-12:                 48px;
+
+  /* ─── Section rhythm ──────────────────────────────────────────── */
+  --section-y-desktop:        200px;
+  --section-y-tablet:         140px;
+  --section-y-phone:          100px;
+
+  /* ─── Radius ──────────────────────────────────────────────────── */
+  --radius-sm:                8px;
+  --radius-md:                20px;
+  --radius-lg:                28px;
+  --radius-pill:              999px;
+
+  /* ─── Elevation ───────────────────────────────────────────────── */
+  --elev-flat:                none;
+  --elev-ring:                0 0 0 1px var(--border);
+  --elev-raised:              0 12px 34px -12px #e3170abf, inset 0 1px #ffffff61, inset 0 -2px #0000002e;
+
+  /* ─── Focus ───────────────────────────────────────────────────── */
+  --focus-ring:               0 0 0 2px #E3170A;
+
+  /* ─── Motion ──────────────────────────────────────────────────── */
+  --motion-fast:              150ms;
+  --motion-base:              500ms;
+  --ease-standard:            cubic-bezier(.22,1,.36,1);
+
+  /* ─── Layout ──────────────────────────────────────────────────── */
+  --container-max:            1320px;
+  --container-gutter-desktop: 88px;
+  --container-gutter-tablet:  38px;
+  --container-gutter-phone:   16px;
+}
+

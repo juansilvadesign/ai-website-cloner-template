@@ -29,9 +29,11 @@ import { mediumClone } from "../../clones/medium-com/clone.config";
 import { reworkdClone } from "../../clones/reworkd-ai/clone.config";
 import { capiaClone } from "../../clones/capia/clone.config";
 import { zeromrrClubClone } from "../../clones/zeromrr-club/clone.config";
+import { sales4lawClone } from "../../clones/sales4law-com-br/clone.config";
 
 /** Every registered clone, newest extraction first. */
 export const allClones: Clone[] = [
+  sales4lawClone,
   zeromrrClubClone,
   capiaClone,
   reworkdClone,

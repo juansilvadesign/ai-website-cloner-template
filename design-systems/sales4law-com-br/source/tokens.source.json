@@ -1,0 +1,263 @@
+{
+  "$schema": "clone-website extraction artifact — consumed by scripts/emit-design-system.ts",
+  "brand": "sales4law-com-br",
+  "name": "Sales for Law",
+  "extraction": {
+    "target": "https://sales4law.com.br/",
+    "sourcePath": "https://sales4law.com.br/",
+    "method": "First-party /assets/css/site.css (66.7 KB) and site.js read in full; served index.html split verbatim; Playwright captures at 1440/390.",
+    "evidence": "docs/research/sales4law-com-br + docs/design-references/sales4law-com-br",
+    "note": "Legal-marketing landing page for INSS lawyers: near-black ink alternating with warm paper sections, one signal red, Plus Jakarta Sans 800 italic display tracked tight, pill buttons, WebGL hero canvas, GSAP scroll scenes.",
+    "extractedAt": "2026-11-28"
+  },
+  "themes": {
+    "light": {
+      "--bg": {
+        "value": "#111111",
+        "confidence": "high",
+        "reason": "Dark sections sit on near-black ink.",
+        "source": "site.css :root --ink:#111111; body{background:var(--ink)}"
+      },
+      "--surface": {
+        "value": "#F2EFEA",
+        "confidence": "high",
+        "reason": "Light 'claro' sections alternate on warm paper.",
+        "source": "site.css :root --paper; .claro{background:var(--paper)}"
+      },
+      "--fg": {
+        "value": "#F2EFEA",
+        "confidence": "high",
+        "reason": "Primary text on dark is paper.",
+        "source": "site.css :root --txt:var(--paper)"
+      },
+      "--fg-2": {
+        "value": "rgba(242,239,234,.68)",
+        "confidence": "high",
+        "reason": "Secondary copy.",
+        "source": "site.css :root --txt-dim"
+      },
+      "--muted": {
+        "value": "rgba(242,239,234,.56)",
+        "confidence": "high",
+        "reason": "Faint labels and footnotes.",
+        "source": "site.css :root --txt-faint"
+      },
+      "--border": {
+        "value": "#6B6B6B",
+        "confidence": "derived",
+        "reason": "Neutral gray for strong edges and disabled text.",
+        "source": "site.css :root --gray"
+      },
+      "--border-soft": {
+        "value": "rgba(242,239,234,.12)",
+        "confidence": "high",
+        "reason": "Hairlines on dark.",
+        "source": "site.css :root --line"
+      },
+      "--accent": {
+        "value": "#E3170A",
+        "confidence": "high",
+        "reason": "One signal red: CTA, highlights, focus.",
+        "source": "site.css :root --red; .btn--red{background:var(--red)}"
+      },
+      "--accent-on": {
+        "value": "#ffffff",
+        "confidence": "high",
+        "reason": "Text on the red CTA.",
+        "source": "site.css .btn--red{color:#fff}"
+      },
+      "--danger": {
+        "value": "#9B0D0D",
+        "confidence": "derived",
+        "reason": "Deep red; also used for error/negated states.",
+        "source": "site.css :root --red-deep"
+      },
+      "--font-display": {
+        "value": "\"PJS\", \"PJS-fb\", ui-sans-serif, system-ui, sans-serif",
+        "confidence": "high",
+        "reason": "One family; display is the 800 italic cut.",
+        "source": "site.css :root --f; @font-face PJS (Plus Jakarta Sans variable 200–800, roman+italic)"
+      },
+      "--font-body": {
+        "value": "\"PJS\", \"PJS-fb\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+        "confidence": "high",
+        "reason": "Body uses the same variable face.",
+        "source": "site.css :root --f; body{font-family:var(--f)}"
+      },
+      "--text-xs": {
+        "value": ".7rem",
+        "confidence": "high",
+        "reason": "Micro labels.",
+        "source": "site.css font-size:.7rem (6 uses)"
+      },
+      "--text-sm": {
+        "value": ".88rem",
+        "confidence": "high",
+        "reason": "Small UI text.",
+        "source": "site.css font-size:.88rem (6 uses)"
+      },
+      "--text-base": {
+        "value": "17px",
+        "confidence": "high",
+        "reason": "Body size.",
+        "source": "site.css body{font-size:17px}"
+      },
+      "--text-lg": {
+        "value": "clamp(1.25rem,1.8vw,1.6rem)",
+        "confidence": "high",
+        "reason": "Subtitles.",
+        "source": "site.css .subtitulo"
+      },
+      "--text-xl": {
+        "value": "2rem",
+        "confidence": "high",
+        "reason": "Card/modal headings.",
+        "source": "site.css h2{font-size:2rem}"
+      },
+      "--text-2xl": {
+        "value": "clamp(2.3rem,5.4vw,5.6rem)",
+        "confidence": "high",
+        "reason": "Section titles.",
+        "source": "site.css .titulo-secao"
+      },
+      "--text-3xl": {
+        "value": "clamp(2.75rem,5.5vw,6.6rem)",
+        "confidence": "high",
+        "reason": "Hero title.",
+        "source": "site.css .hero__titulo"
+      },
+      "--leading-body": {
+        "value": "1.6",
+        "confidence": "high",
+        "reason": "Body leading.",
+        "source": "site.css body{line-height:1.6}"
+      },
+      "--leading-tight": {
+        "value": ".93",
+        "confidence": "high",
+        "reason": "Display set tight.",
+        "source": "site.css .hero__titulo{line-height:.93}"
+      },
+      "--tracking-display": {
+        "value": "-.052em",
+        "confidence": "high",
+        "reason": "Display tracked tightly negative.",
+        "source": "site.css .hero__titulo{letter-spacing:-.052em}"
+      },
+      "--space-2": {
+        "value": "10px",
+        "confidence": "high",
+        "reason": "Inline gaps.",
+        "source": "site.css .btn{gap:10px}"
+      },
+      "--space-4": {
+        "value": "14px",
+        "confidence": "high",
+        "reason": "Control padding.",
+        "source": "site.css .btn{padding:14px 24px}"
+      },
+      "--space-6": {
+        "value": "24px",
+        "confidence": "high",
+        "reason": "Control side padding.",
+        "source": "site.css .btn{padding:14px 24px}"
+      },
+      "--space-8": {
+        "value": "28px",
+        "confidence": "high",
+        "reason": "Title spacing.",
+        "source": "site.css .hero__titulo{margin-bottom:28px}"
+      },
+      "--section-y-desktop": {
+        "value": "200px",
+        "confidence": "high",
+        "reason": "Section rhythm upper bound.",
+        "source": "site.css padding:clamp(100px,14vw,200px) 0"
+      },
+      "--section-y-tablet": {
+        "value": "140px",
+        "confidence": "derived",
+        "reason": "Derived midpoint of the clamp.",
+        "source": "site.css clamp(100px,14vw,200px) at ~1000px"
+      },
+      "--section-y-phone": {
+        "value": "100px",
+        "confidence": "high",
+        "reason": "Clamp floor.",
+        "source": "site.css clamp(100px,14vw,200px) floor"
+      },
+      "--radius-md": {
+        "value": "20px",
+        "confidence": "high",
+        "reason": "Cards.",
+        "source": "site.css :root --r-md"
+      },
+      "--radius-lg": {
+        "value": "28px",
+        "confidence": "high",
+        "reason": "Large panels.",
+        "source": "site.css :root --r-lg"
+      },
+      "--radius-pill": {
+        "value": "999px",
+        "confidence": "high",
+        "reason": "Pill buttons.",
+        "source": "site.css .btn{border-radius:999px}"
+      },
+      "--elev-raised": {
+        "value": "0 12px 34px -12px #e3170abf, inset 0 1px #ffffff61, inset 0 -2px #0000002e",
+        "confidence": "high",
+        "reason": "Glowing red CTA.",
+        "source": "site.css .btn--red"
+      },
+      "--focus-ring": {
+        "value": "0 0 0 2px #E3170A",
+        "confidence": "high",
+        "reason": "Red 2px focus outline.",
+        "source": "site.css :focus-visible{outline:2px solid var(--red)}"
+      },
+      "--motion-base": {
+        "value": "500ms",
+        "confidence": "high",
+        "reason": "Standard transform duration.",
+        "source": "site.css .btn{transition:transform .5s var(--ease)}"
+      },
+      "--ease-standard": {
+        "value": "cubic-bezier(.22,1,.36,1)",
+        "confidence": "high",
+        "reason": "Expo-out ease used everywhere.",
+        "source": "site.css :root --ease"
+      },
+      "--container-max": {
+        "value": "1320px",
+        "confidence": "high",
+        "reason": ".wrap max width.",
+        "source": "site.css :root --max"
+      },
+      "--container-gutter-desktop": {
+        "value": "88px",
+        "confidence": "high",
+        "reason": "Gutter ceiling.",
+        "source": "site.css :root --gutter:clamp(16px,5vw,88px)"
+      },
+      "--container-gutter-tablet": {
+        "value": "38px",
+        "confidence": "derived",
+        "reason": "5vw at 768px.",
+        "source": "site.css clamp(16px,5vw,88px) at 768px"
+      },
+      "--container-gutter-phone": {
+        "value": "16px",
+        "confidence": "high",
+        "reason": "Gutter floor.",
+        "source": "site.css clamp floor"
+      },
+      "--text-4xl": {
+        "value": "clamp(2.75rem,5.5vw,6.6rem)",
+        "confidence": "derived",
+        "reason": "No larger display size exists than the hero title; reused as the top step.",
+        "source": "site.css .hero__titulo"
+      }
+    }
+  }
+}

@@ -8,6 +8,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- Added the **sales4law-com-br** clone (2026-11-28): `sales4law.com.br/`, a
+  legal-marketing landing page for INSS lawyers (WebGL hero, GSAP-pinned
+  WhatsApp scenes, a marquee and a city modal). The site is hand-written static
+  HTML, so `docs/research/sales4law-com-br/port.py` splits the served body into
+  20 verbatim Astro sections (it asserts byte-identical reassembly) and ports
+  site.css and site.js unchanged. The city form is in demo mode
+  (`demo@example.com`), Cloudflare-obfuscated emails are decoded, and article
+  links point upstream. The OpenDesign package passes the guard with a score of
+  100. QA: identical full-page heights and SSIM 0.981 at 1440 and 0.994 at 390,
+  where the gap is WebGL and marquee timing only.
 - Added the **zeromrr-club** clone (2026-11-26): `zeromrr.club/` (a streetwear
   drop staged as a PS2-era console game: three.js garage, character-select tee
   panel, memory-card signup) at `/zeromrr-club/`, and

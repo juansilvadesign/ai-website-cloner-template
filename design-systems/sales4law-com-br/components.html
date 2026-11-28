@@ -1,0 +1,28 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Sales for Law components</title><link rel="stylesheet" href="tokens.css">
+<style>
+body{margin:0;background:var(--bg);color:var(--fg);font:400 var(--text-base)/var(--leading-body) var(--font-body);padding:var(--space-8)}
+.layout{max-width:var(--container-max);margin:0 auto;display:grid;gap:var(--space-8)}
+h1{font:italic 800 var(--text-3xl)/var(--leading-tight) var(--font-display);letter-spacing:var(--tracking-display);margin:0}
+h2{font:italic 800 var(--text-xl)/1 var(--font-display);margin:0}
+.sub{font-size:var(--text-lg);font-weight:700;color:var(--fg-2)}
+.btn{display:inline-flex;gap:var(--space-2);border:0;border-radius:var(--radius-pill);padding:var(--space-4) var(--space-6);font:700 var(--text-base) var(--font-body);cursor:pointer;transition:transform var(--motion-base) var(--ease-standard)}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+.btn--red{background:var(--accent);color:var(--accent-on);box-shadow:var(--elev-raised)}
+.btn--ghost{background:transparent;color:var(--fg);border:1px solid var(--border-soft)}
+.card{background:var(--surface);color:var(--bg);border-radius:var(--radius-lg);padding:var(--space-8)}
+.card p{margin:var(--space-2) 0 0}
+.badge{display:inline-block;border-radius:var(--radius-pill);padding:2px var(--space-2);font-size:var(--text-xs);background:var(--accent);color:var(--accent-on)}
+.badge--muted{background:transparent;color:var(--muted);border:1px solid var(--border-soft)}
+a.link{color:var(--accent);text-decoration-thickness:1px}
+input{background:transparent;color:var(--fg);border:1px solid var(--border-soft);border-radius:var(--radius-md);padding:var(--space-4);font:inherit}
+input:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+.err{color:var(--danger);font-size:var(--text-sm)}
+</style></head><body><div class="layout">
+<section data-group="typography"><h1>Contrato de INSS assinado no WhatsApp.</h1><p class="sub">Enquanto você dorme.</p></section>
+<section data-group="buttons"><button class="btn btn--red">Ver se minha cidade está livre</button> <button class="btn btn--ghost">Como funciona</button></section>
+<section data-group="cards"><div class="card"><h2>Anúncio com o seu rosto</h2><p>Feito por IA, aprovado por você.</p></div></section>
+<section data-group="badges"><span class="badge">Cidade livre</span> <span class="badge badge--muted">1 escritório por cidade</span></section>
+<section data-group="inputs"><input placeholder="Sua cidade"><p class="err">Preencha o seu nome, a cidade e um WhatsApp com DDD.</p></section>
+<section data-group="links"><a class="link" href="#">Ler os artigos</a></section>
+</div></body></html>

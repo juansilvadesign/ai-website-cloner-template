@@ -1,0 +1,39 @@
+---
+// sales4law.com.br — page shell. Head metadata verbatim from the served HTML;
+// the stylesheet is imported (it aliases the OpenDesign tokens) and the original
+// scripts load unchanged from public/.
+import "../styles/clone.css";
+const jsonLd = "{\"@context\":\"https://schema.org\",\"@graph\":[\n{\"@type\":\"Organization\",\"@id\":\"https://sales4law.com.br/#org\",\"name\":\"Sales for Law\",\"alternateName\":[\"Sales4Law\",\"Sales 4 Law\"],\"url\":\"https://sales4law.com.br/\",\"logo\":\"https://sales4law.com.br/assets/img/logo.png\",\"image\":\"https://sales4law.com.br/assets/img/og.jpg\",\"email\":\"sales4law@gmail.com\",\"description\":\"Ag\u00eancia de marketing jur\u00eddico com intelig\u00eancia artificial para advogados previdenciaristas: an\u00fancios com o rosto do advogado, rob\u00f4 de atendimento no WhatsApp e campanha que aprende com o contrato assinado.\",\"areaServed\":{\"@type\":\"Country\",\"name\":\"Brasil\"},\"knowsAbout\":[\"Marketing jur\u00eddico\",\"Marketing para advogados\",\"Tr\u00e1fego pago para advogados\",\"Advocacia previdenci\u00e1ria\",\"Atendimento por WhatsApp com intelig\u00eancia artificial\"],\"founder\":{\"@id\":\"https://sales4law.com.br/#nicolas\"}},\n{\"@type\":\"Person\",\"@id\":\"https://sales4law.com.br/#nicolas\",\"name\":\"Nicolas Franchini\",\"jobTitle\":\"Fundador\",\"worksFor\":{\"@id\":\"https://sales4law.com.br/#org\"},\"image\":\"https://sales4law.com.br/assets/img/nicolas-oculos-820.webp\"},\n{\"@type\":\"WebSite\",\"@id\":\"https://sales4law.com.br/#site\",\"name\":\"Sales for Law\",\"alternateName\":\"Sales4Law\",\"url\":\"https://sales4law.com.br/\",\"inLanguage\":\"pt-BR\",\"publisher\":{\"@id\":\"https://sales4law.com.br/#org\"}}\n]}";
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Sales for Law | Marketing jurídico com IA para advogados previdenciaristas</title>
+    <meta name="description" content="Marketing jurídico para advogado previdenciarista: anúncio com o seu rosto feito por IA, robô treinado em uma base com mais de 3 mil contratos fechados e contrato de INSS assinado no WhatsApp. Um escritório por cidade.">
+    <link rel="canonical" href="https://sales4law.com.br/">
+    <meta name="theme-color" content="#111111">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:site_name" content="Sales for Law">
+    <meta property="og:url" content="https://sales4law.com.br/">
+    <meta property="og:title" content="Contrato de INSS assinado no WhatsApp. Enquanto você dorme.">
+    <meta property="og:description" content="Marketing jurídico com IA para previdenciaristas: anúncio com o seu rosto, robô treinado em quem não fechou e contrato assinado no celular do segurado.">
+    <meta property="og:image" content="https://sales4law.com.br/assets/img/og.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="/clones/sales4law-com-br/favicon.svg" type="image/svg+xml">
+    <link rel="preload" href="/clones/sales4law-com-br/assets/fonts/pjs-italic.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" as="image" href="/clones/sales4law-com-br/assets/img/nicolas-760.avif" type="image/avif" imagesrcset="/clones/sales4law-com-br/assets/img/nicolas-760.avif 760w, /clones/sales4law-com-br/assets/img/nicolas-1200.avif 1200w" imagesizes="(min-width: 900px) 46vw, 100vw" fetchpriority="high">
+    <script is:inline>document.documentElement.classList.add('js')</script>
+    <script is:inline defer src="/clones/sales4law-com-br/assets/js/gsap.min.js"></script>
+    <script is:inline defer src="/clones/sales4law-com-br/assets/js/site.js"></script>
+    <script is:inline type="application/ld+json" set:html={jsonLd} />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
