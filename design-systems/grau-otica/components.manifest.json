@@ -1,0 +1,342 @@
+{
+  "schemaVersion": 1,
+  "brandId": "grau-otica",
+  "source": {
+    "componentsHtml": "components.html",
+    "tokensCss": "tokens.css"
+  },
+  "fixture": {
+    "title": "Grau Ótica — components",
+    "styleBlockCount": 1,
+    "selectorCount": 17,
+    "classCount": 11,
+    "elementCount": 18
+  },
+  "tokens": {
+    "declared": [
+      "--accent",
+      "--accent-active",
+      "--accent-hover",
+      "--accent-on",
+      "--bg",
+      "--border",
+      "--border-soft",
+      "--container-gutter-desktop",
+      "--container-gutter-phone",
+      "--container-gutter-tablet",
+      "--container-max",
+      "--danger",
+      "--ease-standard",
+      "--elev-flat",
+      "--elev-raised",
+      "--elev-ring",
+      "--fg",
+      "--fg-2",
+      "--focus-ring",
+      "--font-body",
+      "--font-display",
+      "--font-mono",
+      "--leading-body",
+      "--leading-tight",
+      "--meta",
+      "--motion-base",
+      "--motion-fast",
+      "--muted",
+      "--radius-lg",
+      "--radius-md",
+      "--radius-pill",
+      "--radius-sm",
+      "--section-y-desktop",
+      "--section-y-phone",
+      "--section-y-tablet",
+      "--space-1",
+      "--space-12",
+      "--space-2",
+      "--space-3",
+      "--space-4",
+      "--space-5",
+      "--space-6",
+      "--space-8",
+      "--success",
+      "--surface",
+      "--surface-warm",
+      "--text-2xl",
+      "--text-3xl",
+      "--text-4xl",
+      "--text-base",
+      "--text-lg",
+      "--text-sm",
+      "--text-xl",
+      "--text-xs",
+      "--tracking-display",
+      "--warn"
+    ],
+    "referenced": [
+      "--bg",
+      "--border",
+      "--container-gutter-desktop",
+      "--danger",
+      "--ease-standard",
+      "--fg",
+      "--font-body",
+      "--font-display",
+      "--font-mono",
+      "--leading-body",
+      "--leading-tight",
+      "--meta",
+      "--motion-base",
+      "--muted",
+      "--radius-lg",
+      "--radius-pill",
+      "--surface",
+      "--surface-warm",
+      "--text-2xl",
+      "--text-3xl",
+      "--text-base",
+      "--text-lg",
+      "--text-sm",
+      "--text-xl",
+      "--text-xs",
+      "--tracking-display"
+    ],
+    "unusedDeclared": [
+      "--accent",
+      "--accent-active",
+      "--accent-hover",
+      "--accent-on",
+      "--border-soft",
+      "--container-gutter-phone",
+      "--container-gutter-tablet",
+      "--container-max",
+      "--elev-flat",
+      "--elev-raised",
+      "--elev-ring",
+      "--fg-2",
+      "--focus-ring",
+      "--motion-fast",
+      "--radius-md",
+      "--radius-sm",
+      "--section-y-desktop",
+      "--section-y-phone",
+      "--section-y-tablet",
+      "--space-1",
+      "--space-12",
+      "--space-2",
+      "--space-3",
+      "--space-4",
+      "--space-5",
+      "--space-6",
+      "--space-8",
+      "--success",
+      "--text-4xl",
+      "--warn"
+    ],
+    "undeclaredReferenced": []
+  },
+  "selectors": [
+    ".acuity",
+    ".btn",
+    ".btn:hover",
+    ".card",
+    ".card small",
+    ".chip",
+    ".chip[aria-checked=true]",
+    ".display",
+    ".field",
+    ".field input",
+    ".field.error .label",
+    ".field.error input",
+    ".group",
+    ".label",
+    ".lead",
+    "a.link",
+    "body"
+  ],
+  "classes": [
+    "acuity",
+    "btn",
+    "card",
+    "chip",
+    "display",
+    "error",
+    "field",
+    "group",
+    "label",
+    "lead",
+    "link"
+  ],
+  "elements": [
+    "a",
+    "body",
+    "br",
+    "div",
+    "h1",
+    "head",
+    "html",
+    "input",
+    "label",
+    "link",
+    "meta",
+    "p",
+    "section",
+    "small",
+    "span",
+    "strong",
+    "style",
+    "title"
+  ],
+  "groups": [
+    {
+      "id": "buttons",
+      "label": "Buttons and calls to action",
+      "present": true,
+      "selectors": [
+        ".btn",
+        ".btn:hover"
+      ],
+      "classes": [
+        "btn"
+      ],
+      "elements": [],
+      "tokenReferences": [
+        "--ease-standard",
+        "--fg",
+        "--font-body",
+        "--motion-base",
+        "--radius-pill",
+        "--text-base"
+      ]
+    },
+    {
+      "id": "inputs",
+      "label": "Form fields and controls",
+      "present": true,
+      "selectors": [
+        ".field",
+        ".field input",
+        ".field.error .label",
+        ".field.error input",
+        ".label"
+      ],
+      "classes": [
+        "field"
+      ],
+      "elements": [
+        "input",
+        "label"
+      ],
+      "tokenReferences": [
+        "--danger",
+        "--muted",
+        "--text-xs"
+      ]
+    },
+    {
+      "id": "cards",
+      "label": "Cards and panels",
+      "present": true,
+      "selectors": [
+        ".card",
+        ".card small"
+      ],
+      "classes": [
+        "card"
+      ],
+      "elements": [],
+      "tokenReferences": [
+        "--radius-lg",
+        "--surface",
+        "--surface-warm"
+      ]
+    },
+    {
+      "id": "badges",
+      "label": "Badges, chips, and status labels",
+      "present": true,
+      "selectors": [
+        ".chip",
+        ".chip[aria-checked=true]"
+      ],
+      "classes": [
+        "chip"
+      ],
+      "elements": [],
+      "tokenReferences": [
+        "--border",
+        "--radius-pill",
+        "--text-sm"
+      ]
+    },
+    {
+      "id": "links",
+      "label": "Links and inline actions",
+      "present": true,
+      "selectors": [
+        "a.link"
+      ],
+      "classes": [
+        "link"
+      ],
+      "elements": [
+        "a"
+      ],
+      "tokenReferences": [
+        "--border",
+        "--fg"
+      ]
+    },
+    {
+      "id": "keyboard",
+      "label": "Keyboard hints",
+      "present": false,
+      "selectors": [],
+      "classes": [],
+      "elements": [],
+      "tokenReferences": []
+    },
+    {
+      "id": "icons",
+      "label": "Icon slots",
+      "present": false,
+      "selectors": [],
+      "classes": [],
+      "elements": [],
+      "tokenReferences": []
+    },
+    {
+      "id": "typography",
+      "label": "Typography scale and text utilities",
+      "present": true,
+      "selectors": [
+        ".lead"
+      ],
+      "classes": [
+        "lead"
+      ],
+      "elements": [
+        "h1",
+        "p"
+      ],
+      "tokenReferences": [
+        "--leading-body",
+        "--text-xl"
+      ]
+    },
+    {
+      "id": "layout",
+      "label": "Layout primitives",
+      "present": true,
+      "selectors": [],
+      "classes": [],
+      "elements": [
+        "section"
+      ],
+      "tokenReferences": []
+    }
+  ],
+  "literals": {
+    "colorExpressions": 0,
+    "pixelValues": 16,
+    "hardcodedFontFamilies": 0
+  }
+}

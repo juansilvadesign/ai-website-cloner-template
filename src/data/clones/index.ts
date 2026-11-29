@@ -28,6 +28,7 @@ import { marcosArrudaClone } from "../../clones/marcos-arruda-com/clone.config";
 import { mediumClone } from "../../clones/medium-com/clone.config";
 import { reworkdClone } from "../../clones/reworkd-ai/clone.config";
 import { capiaClone } from "../../clones/capia/clone.config";
+import { grauOticaClone } from "../../clones/grau-otica/clone.config";
 import { zeromrrClubClone } from "../../clones/zeromrr-club/clone.config";
 import { sales4lawClone } from "../../clones/sales4law-com-br/clone.config";
 
@@ -51,6 +52,7 @@ export const allClones: Clone[] = [
   completeShelfClone,
   appcieClone,
   fesnClone,
+  grauOticaClone,
 ];
 
 /** Look up a clone by its slug. */

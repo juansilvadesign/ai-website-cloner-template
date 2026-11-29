@@ -1,0 +1,12 @@
+@import "../../../../design-systems/grau-otica/tokens.css";
+@import "../../../styles/reset.css";
+
+/*
+ * Grau Ótica reuses its original Vite stylesheet (public/clones/grau-otica/assets/
+ * index-DnPMahds.css) for every section rule, because the DOM it styles is the
+ * same DOM its WebGL bundle reads. Only the page canvas is set from tokens here.
+ */
+html {
+  color-scheme: dark;
+  background: var(--bg);
+}

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Grau Ótica — components</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font-body);padding:var(--container-gutter-desktop)}
+.group{margin-block:48px;border-top:1px solid var(--border);padding-top:24px}
+.label{font-size:var(--text-xs);color:var(--muted)}
+.display{font-family:var(--font-display);font-weight:900;font-size:var(--text-3xl);line-height:var(--leading-tight);letter-spacing:var(--tracking-display)}
+.lead{font-size:var(--text-xl);line-height:var(--leading-body)}
+.acuity{font-family:var(--font-mono);font-size:var(--text-2xl)}
+.btn{display:inline-flex;align-items:center;height:44px;padding:0 34px;border:1px solid var(--fg);border-radius:var(--radius-pill);background:transparent;color:var(--fg);font:500 var(--text-base) var(--font-body);transition:background-color var(--motion-base) var(--ease-standard),color var(--motion-base) var(--ease-standard)}
+.btn:hover{background:var(--fg);color:var(--bg)}
+.chip{display:inline-flex;padding:8px 16px;border:1px solid var(--border);border-radius:var(--radius-pill);font-size:var(--text-sm)}
+.chip[aria-checked=true]{border-color:var(--fg)}
+.field{display:grid;gap:4px;max-width:360px}
+.field input{background:transparent;border:0;border-bottom:1px solid var(--border);color:var(--fg);font:500 var(--text-lg) var(--font-body);padding:8px 0 10px}
+.field.error input{border-color:var(--danger)}
+.field.error .label{color:var(--danger)}
+.card{background:var(--surface-warm);color:var(--surface);border-radius:var(--radius-lg);padding:32px;max-width:320px}
+.card small{color:var(--meta)}
+a.link{color:var(--fg);text-decoration-color:var(--border)}
+</style></head><body>
+<section class="group" data-group="typography"><p class="label">Typography</p><h1 class="display">Agende seu exame</h1><p class="lead">Escolha o dia e o período. A gente confirma pelo WhatsApp.</p><p class="acuity">20/20</p></section>
+<section class="group" data-group="buttons"><p class="label">Buttons</p><a class="btn" href="#">Agendar exame</a></section>
+<section class="group" data-group="badges"><p class="label">Chips</p><span class="chip" aria-checked="true">Seg</span> <span class="chip">Ter</span> <span class="chip">Manhã</span></section>
+<section class="group" data-group="inputs"><p class="label">Inputs</p><label class="field"><span class="label">Nome</span><input value="Ana"></label><label class="field error"><span class="label">WhatsApp</span><input value=""></label></section>
+<section class="group" data-group="cards"><p class="label">Cards</p><div class="card"><strong>Visão simples</strong><br><small>Uma distância só, nítida de borda a borda.</small></div></section>
+<section class="group" data-group="links"><p class="label">Links</p><a class="link" href="#">Instagram</a> · <a class="link" href="#">WhatsApp</a></section>
+</body></html>

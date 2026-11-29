@@ -1,0 +1,93 @@
+/* Grau Ótica — tokens.css
+ * Emitted by scripts/emit-design-system.ts from source/tokens.source.json.
+ * Declares every OpenDesign TOKEN_SCHEMA slot (56). Edit the
+ * source artifact and re-emit; do not hand-edit derived files. */
+
+:root {
+  /* ─── Surface ─────────────────────────────────────────────────── */
+  --bg:                       #050505;
+  --surface:                  #111110;
+  --surface-warm:             #f6f3ec;
+
+  /* ─── Foreground ──────────────────────────────────────────────── */
+  --fg:                       #f1f1ef;
+  --fg-2:                     var(--fg);
+  --muted:                    #8d8d88;
+  --meta:                     #6f6b63;
+
+  /* ─── Border ──────────────────────────────────────────────────── */
+  --border:                   #f1f1ef3d;
+  --border-soft:              #f1f1ef24;
+
+  /* ─── Accent ──────────────────────────────────────────────────── */
+  --accent:                   #b8742f;
+  --accent-on:                #050505;
+  --accent-hover:             color-mix(in oklab, var(--accent), black 8%);
+  --accent-active:            color-mix(in oklab, var(--accent), black 14%);
+
+  /* ─── Semantic ────────────────────────────────────────────────── */
+  --success:                  #1e3b2c;
+  --warn:                     #eab308;
+  --danger:                   #ff7a5c;
+
+  /* ─── Typography — fonts ──────────────────────────────────────── */
+  --font-display:             "Satoshi", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body:                "Satoshi", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono:                "Optician Sans", "Satoshi", ui-sans-serif, sans-serif;
+
+  /* ─── Typography — scale ──────────────────────────────────────── */
+  --text-xs:                  12.5px;
+  --text-sm:                  14px;
+  --text-base:                15px;
+  --text-lg:                  18px;
+  --text-xl:                  clamp(19px, 1.65vw, 24px);
+  --text-2xl:                 clamp(28px, 2.7vw, 44px);
+  --text-3xl:                 clamp(40px, 5vw, 76px);
+  --text-4xl:                 min(18.5vw, 32vh);
+
+  /* ─── Typography — leading & tracking ─────────────────────────── */
+  --leading-body:             1.3;
+  --leading-tight:            0.95;
+  --tracking-display:         -0.045em;
+
+  /* ─── Spacing ─────────────────────────────────────────────────── */
+  --space-1:                  4px;
+  --space-2:                  8px;
+  --space-3:                  12px;
+  --space-4:                  16px;
+  --space-5:                  20px;
+  --space-6:                  24px;
+  --space-8:                  32px;
+  --space-12:                 48px;
+
+  /* ─── Section rhythm ──────────────────────────────────────────── */
+  --section-y-desktop:        128px;
+  --section-y-tablet:         96px;
+  --section-y-phone:          72px;
+
+  /* ─── Radius ──────────────────────────────────────────────────── */
+  --radius-sm:                8px;
+  --radius-md:                12px;
+  --radius-lg:                28px;
+  --radius-pill:              999px;
+
+  /* ─── Elevation ───────────────────────────────────────────────── */
+  --elev-flat:                none;
+  --elev-ring:                0 0 0 1px var(--border);
+  --elev-raised:              0 2px 8px color-mix(in oklab, var(--fg), transparent 92%);
+
+  /* ─── Focus ───────────────────────────────────────────────────── */
+  --focus-ring:               0 0 0 3px color-mix(in oklab, var(--accent), transparent 70%);
+
+  /* ─── Motion ──────────────────────────────────────────────────── */
+  --motion-fast:              300ms;
+  --motion-base:              450ms;
+  --ease-standard:            cubic-bezier(.16, .84, .3, 1);
+
+  /* ─── Layout ──────────────────────────────────────────────────── */
+  --container-max:            100vw;
+  --container-gutter-desktop: clamp(20px, 4.4vw, 64px);
+  --container-gutter-tablet:  clamp(20px, 4.4vw, 64px);
+  --container-gutter-phone:   20px;
+}
+

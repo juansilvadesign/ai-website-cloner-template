@@ -1,0 +1,12 @@
+---
+/**
+ * The original page body, verbatim (paths prefixed to /clones/grau-otica/).
+ * It is not rebuilt as components on purpose: the vendored WebGL bundle queries
+ * these exact class names (.palco, .placa, .cartao[data-src], .carga, .barra…)
+ * and redraws the text and photos inside its scene. See
+ * docs/research/grau-otica/BEHAVIORS.md.
+ */
+import body from "./body.html?raw";
+---
+
+<Fragment set:html={body} />

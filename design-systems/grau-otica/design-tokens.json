@@ -1,0 +1,699 @@
+{
+  "schemaVersion": 1,
+  "format": "od-design-tokens/v1",
+  "contract": "TOKEN_SCHEMA",
+  "generatedAt": "2026-11-29T00:46:17.526Z",
+  "source": {
+    "tokensCss": "tokens.css",
+    "tokenContractReport": "source/token-contract.report.json"
+  },
+  "summary": {
+    "total": 56,
+    "byConfidence": {
+      "high": 30,
+      "alias": 1,
+      "derived": 8,
+      "fallback": 17
+    },
+    "byLayer": {
+      "A1-identity": 8,
+      "B-slot": 4,
+      "A2": 26,
+      "A1-structure": 18
+    }
+  },
+  "tokens": [
+    {
+      "name": "--bg",
+      "value": "#050505",
+      "type": "color",
+      "layer": "A1-identity",
+      "confidence": "high",
+      "reason": "--breu: page and WebGL clear colour",
+      "sources": [
+        "index-DnPMahds.css :root --breu; index.html meta theme-color",
+        "tokens.css:8"
+      ]
+    },
+    {
+      "name": "--surface",
+      "value": "#111110",
+      "type": "color",
+      "layer": "A1-identity",
+      "confidence": "high",
+      "reason": "--tinta: the darkest ink used for raised panels on the paper scenes",
+      "sources": [
+        ":root --tinta",
+        "tokens.css:9"
+      ]
+    },
+    {
+      "name": "--surface-warm",
+      "value": "#f6f3ec",
+      "type": "color",
+      "layer": "B-slot",
+      "confidence": "high",
+      "reason": "--papel: the warm paper of the lens cards / eye-chart",
+      "sources": [
+        ":root --papel",
+        "tokens.css:10"
+      ]
+    },
+    {
+      "name": "--fg",
+      "value": "#f1f1ef",
+      "type": "color",
+      "layer": "A1-identity",
+      "confidence": "high",
+      "reason": "--osso (--ui): every UI text, rule and outline",
+      "sources": [
+        ":root --osso; computed .nav color rgb(241,241,239)",
+        "tokens.css:13"
+      ]
+    },
+    {
+      "name": "--fg-2",
+      "value": "var(--fg)",
+      "type": "color",
+      "layer": "B-slot",
+      "confidence": "alias",
+      "reason": "B-slot aliased to sibling (Secondary text tier (kami dark-warm).)",
+      "sources": [
+        "token-schema.ts",
+        "tokens.css:14"
+      ]
+    },
+    {
+      "name": "--muted",
+      "value": "#8d8d88",
+      "type": "color",
+      "layer": "A1-identity",
+      "confidence": "high",
+      "reason": "--cinza (--ui-2): secondary copy and form labels",
+      "sources": [
+        ":root --cinza; computed #agendar p color rgb(141,141,136)",
+        "tokens.css:15"
+      ]
+    },
+    {
+      "name": "--meta",
+      "value": "#6f6b63",
+      "type": "color",
+      "layer": "B-slot",
+      "confidence": "high",
+      "reason": "--cinza-q: warm grey on paper",
+      "sources": [
+        ":root --cinza-q",
+        "tokens.css:16"
+      ]
+    },
+    {
+      "name": "--border",
+      "value": "#f1f1ef3d",
+      "type": "color",
+      "layer": "A1-identity",
+      "confidence": "high",
+      "reason": "--fio (--ui-fio): hairlines and input underlines",
+      "sources": [
+        ":root --fio",
+        "tokens.css:19"
+      ]
+    },
+    {
+      "name": "--border-soft",
+      "value": "#f1f1ef24",
+      "type": "color",
+      "layer": "B-slot",
+      "confidence": "high",
+      "reason": "fainter osso hairline",
+      "sources": [
+        "index-DnPMahds.css (#f1f1ef24, 2 uses)",
+        "tokens.css:20"
+      ]
+    },
+    {
+      "name": "--accent",
+      "value": "#b8742f",
+      "type": "color",
+      "layer": "A1-identity",
+      "confidence": "derived",
+      "reason": "--mel: the honey of the tortoiseshell frame, the one warm brand colour. The CSS UI itself is monochrome; the accent lives in the 3D materials.",
+      "sources": [
+        ":root --mel",
+        "tokens.css:23"
+      ]
+    },
+    {
+      "name": "--accent-on",
+      "value": "#050505",
+      "type": "color",
+      "layer": "A2",
+      "confidence": "derived",
+      "reason": "breu on honey for contrast",
+      "sources": [
+        "derived from --breu",
+        "tokens.css:24"
+      ]
+    },
+    {
+      "name": "--accent-hover",
+      "value": "color-mix(in oklab, var(--accent), black 8%)",
+      "type": "color",
+      "layer": "A2",
+      "confidence": "fallback",
+      "reason": "OpenDesign A2 default (Hover state for elements using --accent as bg.)",
+      "sources": [
+        "_schema/defaults.css",
+        "tokens.css:25"
+      ]
+    },
+    {
+      "name": "--accent-active",
+      "value": "color-mix(in oklab, var(--accent), black 14%)",
+      "type": "color",
+      "layer": "A2",
+      "confidence": "fallback",
+      "reason": "OpenDesign A2 default (Active state for elements using --accent as bg.)",
+      "sources": [
+        "_schema/defaults.css",
+        "tokens.css:26"
+      ]
+    },
+    {
+      "name": "--success",
+      "value": "#1e3b2c",
+      "type": "color",
+      "layer": "A2",
+      "confidence": "derived",
+      "reason": "--verde-garrafa; the only green in the palette",
+      "sources": [
+        ":root --verde-garrafa",
+        "tokens.css:29"
+      ]
+    },
+    {
+      "name": "--warn",
+      "value": "#eab308",
+      "type": "color",
+      "layer": "A2",
+      "confidence": "fallback",
+      "reason": "OpenDesign A2 default (Warning state.)",
+      "sources": [
+        "_schema/defaults.css",
+        "tokens.css:30"
+      ]
+    },
+    {
+      "name": "--danger",
+      "value": "#ff7a5c",
+      "type": "color",
+      "layer": "A2",
+      "confidence": "high",
+      "reason": "form error underline + label",
+      "sources": [
+        ".campo.erro:after / .campo input[aria-invalid=true]",
+        "tokens.css:31"
+      ]
+    },
+    {
+      "name": "--font-display",
+      "value": "\"Satoshi\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "type": "fontFamily",
+      "layer": "A1-identity",
+      "confidence": "high",
+      "reason": "--fonte; headings render Satoshi 900",
+      "sources": [
+        ":root --fonte; computed #agendar h2 font-weight 900",
+        "tokens.css:34"
+      ]
+    },
+    {
+      "name": "--font-body",
+      "value": "\"Satoshi\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "type": "fontFamily",
+      "layer": "A1-identity",
+      "confidence": "high",
+      "reason": "--fonte; body Satoshi 500",
+      "sources": [
+        ":root --fonte; computed .nav font-weight 500",
+        "tokens.css:35"
+      ]
+    },
+    {
+      "name": "--font-mono",
+      "value": "\"Optician Sans\", \"Satoshi\", ui-sans-serif, sans-serif",
+      "type": "fontFamily",
+      "layer": "A2",
+      "confidence": "derived",
+      "reason": "--optico: the eye-chart face used for the 20/20 acuity readouts; closest role to a mono/data face",
+      "sources": [
+        ":root --optico; assets/Optiker-K-BHdLab26.woff2",
+        "tokens.css:36"
+      ]
+    },
+    {
+      "name": "--text-xs",
+      "value": "12.5px",
+      "type": "dimension",
+      "layer": "A1-structure",
+      "confidence": "high",
+      "reason": "--t-micro: form labels",
+      "sources": [
+        ":root --t-micro; computed #agendar label 12.5px",
+        "tokens.css:39"
+      ]
+    },
+    {
+      "name": "--text-sm",
+      "value": "14px",
+      "type": "dimension",
+      "layer": "A1-structure",
+      "confidence": "high",
+      "reason": "--t-legenda: captions, footer",
+      "sources": [
+        ":root --t-legenda",
+        "tokens.css:40"
+      ]
+    },
+    {
+      "name": "--text-base",
+      "value": "15px",
+      "type": "dimension",
+      "layer": "A1-structure",
+      "confidence": "high",
+      "reason": "--t-nav: nav links, buttons",
+      "sources": [
+        ":root --t-nav; computed .hero a 15px",
+        "tokens.css:41"
+      ]
+    },
+    {
+      "name": "--text-lg",
+      "value": "18px",
+      "type": "dimension",
+      "layer": "A1-structure",
+      "confidence": "high",
+      "reason": "form inputs",
+      "sources": [
+        "computed #agendar input 18px",
+        "tokens.css:42"
+      ]
+    },
+    {
+      "name": "--text-xl",
+      "value": "clamp(19px, 1.65vw, 24px)",
+      "type": "dimension",
+      "layer": "A1-structure",
+      "confidence": "high",
+      "reason": "--t-lead",
+      "sources": [
+        ":root --t-lead",
+        "tokens.css:43"
+      ]
+    },
+    {
+      "name": "--text-2xl",
+      "value": "clamp(28px, 2.7vw, 44px)",
+      "type": "dimension",
+      "layer": "A1-structure",
+      "confidence": "high",
+      "reason": "mid headline step",
+      "sources": [
+        "index-DnPMahds.css font-size clamp(28px,2.7vw,44px)",
+        "tokens.css:44"
+      ]
+    },
+    {
+      "name": "--text-3xl",
+      "value": "clamp(40px, 5vw, 76px)",
+      "type": "dimension",
+      "layer": "A1-structure",
+      "confidence": "high",
+      "reason": "section headline (Agende seu exame renders 72px at 1440)",
+      "sources": [
+        "computed #agendar h2 72px",
+        "tokens.css:45"
+      ]
+    },
+    {
+      "name": "--text-4xl",
+      "value": "min(18.5vw, 32vh)",
+      "type": "dimension",
+      "layer": "A1-structure",
+      "confidence": "high",
+      "reason": "the giant viewport-bound display type (Tudo em foco)",
+      "sources": [
+        "index-DnPMahds.css font-size min(18.5vw,32vh)",
+        "tokens.css:46"
+      ]
+    },
+    {
+      "name": "--leading-body",
+      "value": "1.3",
+      "type": "number",
+      "layer": "A1-structure",
+      "confidence": "derived",
+      "reason": "body uses `normal` leading in Satoshi (~1.3 of size: 14px → 18px box)",
+      "sources": [
+        "computed #agendar p height 18px at 14px",
+        "tokens.css:49"
+      ]
+    },
+    {
+      "name": "--leading-tight",
+      "value": "0.95",
+      "type": "number",
+      "layer": "A1-structure",
+      "confidence": "high",
+      "reason": "68.4px / 72px",
+      "sources": [
+        "computed #agendar h2 line-height 68.4px",
+        "tokens.css:50"
+      ]
+    },
+    {
+      "name": "--tracking-display",
+      "value": "-0.045em",
+      "type": "dimension",
+      "layer": "A1-structure",
+      "confidence": "high",
+      "reason": "-3.24px / 72px; display type everywhere sits at -0.045em",
+      "sources": [
+        "computed #agendar h2 letter-spacing -3.24px; .abertura__titulo -11.988/266.4",
+        "tokens.css:51"
+      ]
+    },
+    {
+      "name": "--space-1",
+      "value": "4px",
+      "type": "dimension",
+      "layer": "A2",
+      "confidence": "fallback",
+      "reason": "OpenDesign A2 default (Base spacing — 4px tier.)",
+      "sources": [
+        "_schema/defaults.css",
+        "tokens.css:54"
+      ]
+    },
+    {
+      "name": "--space-2",
+      "value": "8px",
+      "type": "dimension",
+      "layer": "A2",
+      "confidence": "fallback",
+      "reason": "OpenDesign A2 default (Base spacing — 8px tier.)",
+      "sources": [
+        "_schema/defaults.css",
+        "tokens.css:55"
+      ]
+    },
+    {
+      "name": "--space-3",
+      "value": "12px",
+      "type": "dimension",
+      "layer": "A2",
+      "confidence": "fallback",
+      "reason": "OpenDesign A2 default (Base spacing — 12px tier.)",
+      "sources": [
+        "_schema/defaults.css",
+        "tokens.css:56"
+      ]
+    },
+    {
+      "name": "--space-4",
+      "value": "16px",
+      "type": "dimension",
+      "layer": "A2",
+      "confidence": "fallback",
+      "reason": "OpenDesign A2 default (Base spacing — 16px tier.)",
+      "sources": [
+        "_schema/defaults.css",
+        "tokens.css:57"
+      ]
+    },
+    {
+      "name": "--space-5",
+      "value": "20px",
+      "type": "dimension",
+      "layer": "A2",
+      "confidence": "fallback",
+      "reason": "OpenDesign A2 default (Base spacing — 20px tier.)",
+      "sources": [
+        "_schema/defaults.css",
+        "tokens.css:58"
+      ]
+    },
+    {
+      "name": "--space-6",
+      "value": "24px",
+      "type": "dimension",
+      "layer": "A2",
+      "confidence": "fallback",
+      "reason": "OpenDesign A2 default (Base spacing — 24px tier.)",
+      "sources": [
+        "_schema/defaults.css",
+        "tokens.css:59"
+      ]
+    },
+    {
+      "name": "--space-8",
+      "value": "32px",
+      "type": "dimension",
+      "layer": "A2",
+      "confidence": "fallback",
+      "reason": "OpenDesign A2 default (Base spacing — 32px tier.)",
+      "sources": [
+        "_schema/defaults.css",
+        "tokens.css:60"
+      ]
+    },
+    {
+      "name": "--space-12",
+      "value": "48px",
+      "type": "dimension",
+      "layer": "A2",
+      "confidence": "fallback",
+      "reason": "OpenDesign A2 default (Base spacing — 48px tier.)",
+      "sources": [
+        "_schema/defaults.css",
+        "tokens.css:61"
+      ]
+    },
+    {
+      "name": "--section-y-desktop",
+      "value": "128px",
+      "type": "dimension",
+      "layer": "A1-structure",
+      "confidence": "derived",
+      "reason": "scroll scenes are viewport-pinned; flow sections (agendar, rodapé) use ~128px vertical rhythm",
+      "sources": [
+        "#agendar layout at 1440",
+        "tokens.css:64"
+      ]
+    },
+    {
+      "name": "--section-y-tablet",
+      "value": "96px",
+      "type": "dimension",
+      "layer": "A1-structure",
+      "confidence": "derived",
+      "reason": "scaled step",
+      "sources": [
+        "derived",
+        "tokens.css:65"
+      ]
+    },
+    {
+      "name": "--section-y-phone",
+      "value": "72px",
+      "type": "dimension",
+      "layer": "A1-structure",
+      "confidence": "derived",
+      "reason": "scaled step",
+      "sources": [
+        "derived",
+        "tokens.css:66"
+      ]
+    },
+    {
+      "name": "--radius-sm",
+      "value": "8px",
+      "type": "dimension",
+      "layer": "A2",
+      "confidence": "fallback",
+      "reason": "OpenDesign A2 default (Small radius — buttons, inputs, chips.)",
+      "sources": [
+        "_schema/defaults.css",
+        "tokens.css:69"
+      ]
+    },
+    {
+      "name": "--radius-md",
+      "value": "12px",
+      "type": "dimension",
+      "layer": "A2",
+      "confidence": "fallback",
+      "reason": "OpenDesign A2 default (Medium radius — cards, modals.)",
+      "sources": [
+        "_schema/defaults.css",
+        "tokens.css:70"
+      ]
+    },
+    {
+      "name": "--radius-lg",
+      "value": "28px",
+      "type": "dimension",
+      "layer": "A2",
+      "confidence": "high",
+      "reason": "--raio-card",
+      "sources": [
+        ":root --raio-card",
+        "tokens.css:71"
+      ]
+    },
+    {
+      "name": "--radius-pill",
+      "value": "999px",
+      "type": "dimension",
+      "layer": "A2",
+      "confidence": "high",
+      "reason": "outlined CTA buttons",
+      "sources": [
+        "computed .hero a / submit border-radius 999px",
+        "tokens.css:72"
+      ]
+    },
+    {
+      "name": "--elev-flat",
+      "value": "none",
+      "type": "shadow",
+      "layer": "A2",
+      "confidence": "fallback",
+      "reason": "OpenDesign A2 default (No elevation.)",
+      "sources": [
+        "_schema/defaults.css",
+        "tokens.css:75"
+      ]
+    },
+    {
+      "name": "--elev-ring",
+      "value": "0 0 0 1px var(--border)",
+      "type": "shadow",
+      "layer": "A2",
+      "confidence": "fallback",
+      "reason": "OpenDesign A2 default (Hairline ring (1px box-shadow border).)",
+      "sources": [
+        "_schema/defaults.css",
+        "tokens.css:76"
+      ]
+    },
+    {
+      "name": "--elev-raised",
+      "value": "0 2px 8px color-mix(in oklab, var(--fg), transparent 92%)",
+      "type": "shadow",
+      "layer": "A2",
+      "confidence": "fallback",
+      "reason": "OpenDesign A2 default (Raised surface (blur or whisper).)",
+      "sources": [
+        "_schema/defaults.css",
+        "tokens.css:77"
+      ]
+    },
+    {
+      "name": "--focus-ring",
+      "value": "0 0 0 3px color-mix(in oklab, var(--accent), transparent 70%)",
+      "type": "shadow",
+      "layer": "A2",
+      "confidence": "fallback",
+      "reason": "OpenDesign A2 default (Keyboard focus indicator.)",
+      "sources": [
+        "_schema/defaults.css",
+        "tokens.css:80"
+      ]
+    },
+    {
+      "name": "--motion-fast",
+      "value": "300ms",
+      "type": "duration",
+      "layer": "A2",
+      "confidence": "high",
+      "reason": ".3s colour/opacity steps",
+      "sources": [
+        "index-DnPMahds.css transitions",
+        "tokens.css:83"
+      ]
+    },
+    {
+      "name": "--motion-base",
+      "value": "450ms",
+      "type": "duration",
+      "layer": "A2",
+      "confidence": "high",
+      "reason": "most frequent transition duration (.45s)",
+      "sources": [
+        "index-DnPMahds.css transitions",
+        "tokens.css:84"
+      ]
+    },
+    {
+      "name": "--ease-standard",
+      "value": "cubic-bezier(.16, .84, .3, 1)",
+      "type": "cubicBezier",
+      "layer": "A2",
+      "confidence": "high",
+      "reason": "--ease-foco: the focus-pull easing used by every blur/opacity transition",
+      "sources": [
+        ":root --ease-foco",
+        "tokens.css:85"
+      ]
+    },
+    {
+      "name": "--container-max",
+      "value": "100vw",
+      "type": "dimension",
+      "layer": "A1-structure",
+      "confidence": "high",
+      "reason": "full-bleed layout; only the gutter constrains content",
+      "sources": [
+        ".nav padding 0 63.36px at 1440 (= --gutter)",
+        "tokens.css:88"
+      ]
+    },
+    {
+      "name": "--container-gutter-desktop",
+      "value": "clamp(20px, 4.4vw, 64px)",
+      "type": "dimension",
+      "layer": "A1-structure",
+      "confidence": "high",
+      "reason": "--gutter",
+      "sources": [
+        ":root --gutter",
+        "tokens.css:89"
+      ]
+    },
+    {
+      "name": "--container-gutter-tablet",
+      "value": "clamp(20px, 4.4vw, 64px)",
+      "type": "dimension",
+      "layer": "A1-structure",
+      "confidence": "high",
+      "reason": "--gutter is fluid; same declaration",
+      "sources": [
+        ":root --gutter",
+        "tokens.css:90"
+      ]
+    },
+    {
+      "name": "--container-gutter-phone",
+      "value": "20px",
+      "type": "dimension",
+      "layer": "A1-structure",
+      "confidence": "high",
+      "reason": "--gutter clamp floor",
+      "sources": [
+        ":root --gutter",
+        "tokens.css:91"
+      ]
+    }
+  ]
+}
