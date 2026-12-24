@@ -1,0 +1,93 @@
+/* Zani Pilates — tokens.css
+ * Emitted by scripts/emit-design-system.ts from source/tokens.source.json.
+ * Declares every OpenDesign TOKEN_SCHEMA slot (56). Edit the
+ * source artifact and re-emit; do not hand-edit derived files. */
+
+:root {
+  /* ─── Surface ─────────────────────────────────────────────────── */
+  --bg:                       #f5f3ee;
+  --surface:                  #fff;
+  --surface-warm:             #0f1a19;
+
+  /* ─── Foreground ──────────────────────────────────────────────── */
+  --fg:                       #14211f;
+  --fg-2:                     var(--fg);
+  --muted:                    #5d6b68;
+  --meta:                     var(--muted);
+
+  /* ─── Border ──────────────────────────────────────────────────── */
+  --border:                   #dcd8cf;
+  --border-soft:              var(--border);
+
+  /* ─── Accent ──────────────────────────────────────────────────── */
+  --accent:                   #1e8a7e;
+  --accent-on:                #fff;
+  --accent-hover:             #0f5f57;
+  --accent-active:            color-mix(in oklab, var(--accent), black 14%);
+
+  /* ─── Semantic ────────────────────────────────────────────────── */
+  --success:                  #25d366;
+  --warn:                     #eab308;
+  --danger:                   #dc2626;
+
+  /* ─── Typography — fonts ──────────────────────────────────────── */
+  --font-display:             "Fraunces", Georgia, serif;
+  --font-body:                "Manrope", system-ui, sans-serif;
+  --font-mono:                ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Monaco, Consolas, monospace;
+
+  /* ─── Typography — scale ──────────────────────────────────────── */
+  --text-xs:                  0.75rem;
+  --text-sm:                  0.88rem;
+  --text-base:                16px;
+  --text-lg:                  1.45rem;
+  --text-xl:                  2rem;
+  --text-2xl:                 clamp(2rem, 4.6vw, 3.6rem);
+  --text-3xl:                 3rem;
+  --text-4xl:                 clamp(7rem, 24vw, 22rem);
+
+  /* ─── Typography — leading & tracking ─────────────────────────── */
+  --leading-body:             1.6;
+  --leading-tight:            1.05;
+  --tracking-display:         -0.02em;
+
+  /* ─── Spacing ─────────────────────────────────────────────────── */
+  --space-1:                  4px;
+  --space-2:                  8px;
+  --space-3:                  12px;
+  --space-4:                  14px;
+  --space-5:                  20px;
+  --space-6:                  24px;
+  --space-8:                  32px;
+  --space-12:                 48px;
+
+  /* ─── Section rhythm ──────────────────────────────────────────── */
+  --section-y-desktop:        120px;
+  --section-y-tablet:         clamp(64px, 10vw, 120px);
+  --section-y-phone:          64px;
+
+  /* ─── Radius ──────────────────────────────────────────────────── */
+  --radius-sm:                6px;
+  --radius-md:                18px;
+  --radius-lg:                18px;
+  --radius-pill:              999px;
+
+  /* ─── Elevation ───────────────────────────────────────────────── */
+  --elev-flat:                none;
+  --elev-ring:                0 0 0 1px var(--border);
+  --elev-raised:              0 8px 24px rgba(0, 0, 0, .18);
+
+  /* ─── Focus ───────────────────────────────────────────────────── */
+  --focus-ring:               0 0 0 3px color-mix(in oklab, var(--accent), transparent 70%);
+
+  /* ─── Motion ──────────────────────────────────────────────────── */
+  --motion-fast:              150ms;
+  --motion-base:              200ms;
+  --ease-standard:            ease;
+
+  /* ─── Layout ──────────────────────────────────────────────────── */
+  --container-max:            1200px;
+  --container-gutter-desktop: 24px;
+  --container-gutter-tablet:  24px;
+  --container-gutter-phone:   24px;
+}
+

@@ -1,0 +1,7 @@
+/* nav */
+.zp-nav{position:absolute;inset:0 0 auto;z-index:5;padding-top:env(safe-area-inset-top,0px)}
+.zp-nav .zp-wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;height:84px}
+.zp-logo{font-family:var(--zp-serif);font-size:1.45rem;text-decoration:none;white-space:nowrap}
+.zp-logo i{color:var(--zp-teal)}
+.zp-links{display:flex;gap:28px;font-size:.88rem;font-weight:500}
+.zp-links a{text-decoration:none;opacity:.8}.zp-links a:hover{opacity:1}

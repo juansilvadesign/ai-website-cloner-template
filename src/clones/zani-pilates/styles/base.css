@@ -1,0 +1,29 @@
+/* Zani Pilates — global base (verbatim from the original inline <style>).
+   The original's :root palette is kept under its own --zp-* names so every
+   rule below is byte-identical to the source, but each name now ALIASES an
+   OpenDesign slot from design-systems/zani-pilates/tokens.css. Re-skin by
+   editing tokens.source.json and re-emitting, not by editing this block. */
+:root{
+  --zp-bg:var(--bg); --zp-ink:var(--fg); --zp-mute:var(--muted); --zp-line:var(--border);
+  --zp-teal:var(--accent); --zp-teal-d:var(--accent-hover); --zp-card:var(--surface); --zp-dark:var(--surface-warm);
+  --zp-serif:var(--font-display); --zp-sans:var(--font-body);
+}
+/* The shared reset zeroes <p> margins; the original relies on the UA default
+   (1em block margins: eyebrows, .zp-next, the band). Restore it here. */
+p{margin:1em 0}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--zp-bg);color:var(--zp-ink);font:16px/1.6 var(--zp-sans)}
+img{max-width:100%;display:block}
+a{color:inherit}
+.zp-wrap{max-width:1200px;margin:0 auto;padding-inline:24px}
+.zp-btn{display:inline-flex;align-items:center;gap:.5em;background:var(--zp-teal);color:#fff;text-decoration:none;
+  font-weight:700;font-size:.92rem;letter-spacing:.02em;padding:.95em 1.5em;border-radius:999px;transition:background .2s}
+.zp-btn:hover{background:var(--zp-teal-d)}
+.zp-btn--ghost{background:transparent;color:var(--zp-ink);border:1.5px solid var(--zp-ink)}
+.zp-btn--ghost:hover{background:var(--zp-ink);color:#fff}
+.zp-eyebrow{font-size:.75rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--zp-teal)}
+h1,h2,h3{font-family:var(--zp-serif);font-weight:400;line-height:1.05;margin:0}
+h2{font-size:clamp(2rem,4.6vw,3.6rem);letter-spacing:-.02em}
+h2 em{color:var(--zp-teal);font-style:italic}
+section{padding-block:clamp(64px,10vw,120px)}

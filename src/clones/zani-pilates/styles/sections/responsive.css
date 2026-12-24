@@ -1,0 +1,23 @@
+@media (max-width:960px){
+  .zp-aulas{grid-template-columns:1fr 1fr}
+  .zp-steps{grid-template-columns:1fr 1fr;row-gap:32px}
+  .zp-step:nth-child(2){border-right:0;margin-right:0}
+  .zp-studio .zp-wrap,.zp-contato .zp-wrap{grid-template-columns:1fr}
+  .zp-planos,.zp-deps{grid-template-columns:1fr}
+  .zp-band .zp-wrap{grid-template-columns:1fr 1fr}
+}
+@media (max-width:760px){
+  .zp-links{display:none}
+  .zp-nav .zp-btn{padding:.75em 1.1em;font-size:.82rem}
+  .zp-hero{display:block;min-height:0;padding:0}
+  .zp-hero picture{position:relative;display:block}
+  .zp-hero picture img{position:relative;height:auto;aspect-ratio:4/5}
+  .zp-hero::after{display:none}
+  .zp-hero .zp-wrap{padding-bottom:40px}
+  .zp-word{font-size:34vw;margin-top:-.42em}
+  .zp-next{text-align:left}
+  .zp-aulas{grid-template-columns:1fr}
+  .zp-steps{grid-template-columns:1fr}
+  .zp-step{border-right:0;margin-right:0;border-bottom:1px solid var(--zp-line);padding-bottom:24px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

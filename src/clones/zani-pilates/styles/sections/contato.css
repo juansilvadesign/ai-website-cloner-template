@@ -1,0 +1,12 @@
+/* contato */
+.zp-contato{background:var(--zp-dark);color:#e9efed}
+.zp-contato .zp-wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.zp-contato h2 em{color:#7fd3c8}
+.zp-info{display:grid;gap:22px;margin:32px 0}
+.zp-info small{display:block;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;opacity:.6}
+.zp-map{border:0;width:100%;height:100%;min-height:340px;border-radius:18px;filter:grayscale(.6)}
+.zp-foot{padding-block:28px;font-size:.8rem;color:var(--zp-mute)}
+.zp-foot .zp-wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+.zp-wa{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:9;width:58px;height:58px;border-radius:50%;
+  background:#25d366;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.18)}

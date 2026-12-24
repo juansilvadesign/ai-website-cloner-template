@@ -1,0 +1,13 @@
+/* aulas */
+.zp-head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;margin-bottom:48px}
+.zp-head p{max-width:420px;color:var(--zp-mute);margin:0}
+.zp-aulas{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.zp-aula{background:var(--zp-card);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.zp-aula div{padding:20px 22px 26px}
+.zp-aula h3{font-size:1.45rem;margin:0 0 8px}
+.zp-aula p{font-size:.9rem;color:var(--zp-mute);margin:0}
+.zp-ph{position:relative;aspect-ratio:4/5;background:#e4e0d6 repeating-linear-gradient(135deg,transparent 0 14px,rgba(20,33,31,.05) 14px 15px);
+  display:flex;align-items:flex-end;padding:14px}
+.zp-ph span{font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--zp-mute);
+  background:rgba(255,255,255,.8);padding:.4em .8em;border-radius:6px}
+.zp-ph--wide{aspect-ratio:16/10}

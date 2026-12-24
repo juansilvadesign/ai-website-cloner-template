@@ -1,0 +1,27 @@
+---
+/** Full-bleed photo hero with the multiply-blended "Zani" wordmark, rating chip, lede H1, CTAs and next-slot note. Styles: styles/sections/hero.css. */
+import { msg, waLink } from "../data/contato";
+const img = "/clones/zani-pilates/img";
+---
+
+<section class="zp-hero">
+  <picture>
+    <source media="(max-width:760px)" srcset={`${img}/pilates-porto-alegre-nonoai-mobile.webp`} />
+    <img src={`${img}/pilates-porto-alegre-nonoai.webp`} srcset={`${img}/pilates-porto-alegre-nonoai-1400.webp 1400w, ${img}/pilates-porto-alegre-nonoai.webp 2400w`} sizes="100vw"
+      width="2400" height="1340" alt="Aluna fazendo alongamento lateral no cadillac do estúdio de pilates Zani Pilates, no Nonoai, Porto Alegre" fetchpriority="high" />
+  </picture>
+  <div class="zp-wrap">
+    <p class="zp-word" aria-hidden="true">Zani</p>
+    <div class="zp-hero-row">
+      <div class="zp-hero-txt">
+        <span class="zp-chip"><b>★ 4,6</b> no Google · 19 avaliações</span>
+        <h1><b>Pilates em aparelho no Nonoai, zona sul de Porto Alegre.</b> Turmas de até 3 alunos, com uma instrutora que conhece o seu corpo e o seu histórico.</h1>
+        <div class="zp-ctas">
+          <a class="zp-btn" href={waLink(msg.heroTrial)}>Agendar aula experimental →</a>
+          <a class="zp-btn zp-btn--ghost" href="#planos">Ver planos</a>
+        </div>
+      </div>
+      <p class="zp-next">Próxima turma com vaga<b>Amanhã · 7h · 1 vaga</b></p>
+    </div>
+  </div>
+</section>

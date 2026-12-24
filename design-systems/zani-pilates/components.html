@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Zani Pilates — components</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&amp;family=Manrope:wght@400;500;700&amp;display=swap" />
+    <link rel="stylesheet" href="tokens.css" />
+    <style>
+      body { background: var(--bg); color: var(--fg); font: var(--text-base)/var(--leading-body) var(--font-body); margin: 0; }
+      .container { margin: 0 auto; max-width: var(--container-max); padding: var(--section-y-tablet) var(--container-gutter-desktop); }
+      .row-start { align-items: center; display: flex; flex-wrap: wrap; gap: var(--space-3); }
+      .grid { display: grid; gap: var(--space-5); grid-template-columns: repeat(3, 1fr); }
+      .group { margin-bottom: var(--space-12); }
+      .field-dark { background: var(--surface-warm); border-radius: var(--radius-md); color: #e9efed; padding: var(--space-8); }
+
+      /* typography */
+      .eyebrow { color: var(--accent); font-size: var(--text-xs); font-weight: 700; letter-spacing: .16em; margin: 0 0 var(--space-3); text-transform: uppercase; }
+      h1.display { color: var(--accent); font: 600 var(--text-4xl)/.8 var(--font-display); letter-spacing: -.05em; margin: 0; mix-blend-mode: multiply; }
+      h2 { font: 400 var(--text-2xl)/var(--leading-tight) var(--font-display); letter-spacing: var(--tracking-display); margin: 0; }
+      h2 em { color: var(--accent); font-style: italic; }
+      h3 { font: 400 var(--text-lg)/var(--leading-tight) var(--font-display); margin: 0 0 var(--space-2); }
+      .lead { color: var(--muted); margin: 0; max-width: 420px; }
+      .caption { color: var(--muted); font-size: .82rem; }
+
+      /* buttons */
+      .btn { align-items: center; background: var(--accent); border: 0; border-radius: var(--radius-pill); color: var(--accent-on); cursor: pointer; display: inline-flex; font: 700 .92rem var(--font-body); gap: .5em; letter-spacing: .02em; padding: .95em 1.5em; text-decoration: none; transition: background var(--motion-base) var(--ease-standard); }
+      .btn:hover { background: var(--accent-hover); }
+      .btn:focus-visible { box-shadow: var(--focus-ring); outline: none; }
+      .btn-secondary { background: transparent; border: 1.5px solid var(--fg); color: var(--fg); }
+      .btn-secondary:hover { background: var(--fg); color: var(--accent-on); }
+
+      /* badges */
+      .chip { align-items: center; backdrop-filter: blur(6px); background: rgba(255, 255, 255, .75); border-radius: var(--radius-pill); display: inline-flex; font-size: .8rem; gap: .5em; padding: .45em 1em; }
+      .chip b { color: var(--accent); }
+      .badge { background: var(--accent); border-radius: var(--radius-pill); color: var(--accent-on); display: inline-block; font-size: .7rem; font-weight: 700; letter-spacing: .1em; padding: .35em .9em; text-transform: uppercase; }
+      .tag { background: rgba(255, 255, 255, .8); border-radius: var(--radius-sm); color: var(--muted); font-size: .7rem; font-weight: 700; letter-spacing: .12em; padding: .4em .8em; text-transform: uppercase; }
+
+      /* cards */
+      .card { background: var(--surface); border: 1.5px solid transparent; border-radius: var(--radius-md); display: flex; flex-direction: column; gap: var(--space-4); padding: var(--space-8) 28px; }
+      .card-featured { border-color: var(--accent); }
+      .card-price { font: 400 2.8rem/1 var(--font-display); }
+      .card-price small { color: var(--muted); font: .85rem var(--font-body); }
+      .card-dashed { background: none; border: 1.5px dashed var(--border); }
+      .tile { align-items: flex-end; aspect-ratio: 4 / 5; background: #e4e0d6 repeating-linear-gradient(135deg, transparent 0 14px, rgba(20, 33, 31, .05) 14px 15px); border-radius: var(--radius-md); display: flex; padding: var(--space-4); }
+
+      /* links */
+      a.link { color: inherit; font-size: var(--text-sm); font-weight: 500; opacity: .8; text-decoration: none; }
+      a.link:hover { opacity: 1; }
+      .stat { color: #7fd3c8; display: block; font: 400 var(--text-xl) var(--font-display); }
+
+      /* icons */
+      .icon { background: var(--success); border-radius: 50%; box-shadow: var(--elev-raised); display: grid; height: 58px; place-items: center; width: 58px; }
+      .list { display: grid; gap: var(--space-4); list-style: none; margin: 0; padding: 0; }
+      .list li { padding-left: 28px; position: relative; }
+      .list li::before { background: var(--accent); content: ""; height: 2px; left: 0; position: absolute; top: .6em; width: 14px; }
+      .rule { border-top: 1px solid var(--border); padding-top: 28px; }
+      .numeral { color: var(--accent); font: 400 var(--text-3xl)/1 var(--font-display); }
+    </style>
+  </head>
+  <body>
+    <main class="container">
+      <section class="group">
+        <p class="eyebrow">Typography</p>
+        <h1 class="display">Zani</h1>
+        <h2>Um pilates pra <em>cada momento</em></h2>
+        <p class="lead">Toda aluna começa com uma avaliação. A aula é montada a partir dela, não de uma ficha pronta.</p>
+      </section>
+
+      <section class="group">
+        <p class="eyebrow">Buttons</p>
+        <div class="row-start">
+          <a class="btn" href="#">Agendar aula experimental →</a>
+          <a class="btn btn-secondary" href="#">Ver planos</a>
+          <button class="btn" type="button">Quero esse</button>
+        </div>
+      </section>
+
+      <section class="group">
+        <p class="eyebrow">Badges</p>
+        <div class="row-start">
+          <span class="chip"><b>★ 4,6</b> no Google · 19 avaliações</span>
+          <span class="badge">Mais escolhido</span>
+          <span class="tag">Foto: reformer</span>
+        </div>
+      </section>
+
+      <section class="group">
+        <p class="eyebrow">Cards</p>
+        <div class="grid">
+          <div class="card"><h3>1x por semana</h3><div class="card-price">R$ 240<small>/mês</small></div><span class="caption">4 aulas no mês · Horário fixo</span><a class="btn btn-secondary" href="#">Quero esse</a></div>
+          <div class="card card-featured"><h3>2x por semana</h3><div class="card-price">R$ 380<small>/mês</small></div><span class="caption">8 aulas no mês · 1 reposição</span><a class="btn" href="#">Quero esse</a></div>
+          <div class="card card-dashed"><h3>“Depoimento real de aluna.”</h3><span class="caption">Nome da aluna · aluna desde 2024</span></div>
+        </div>
+        <div class="grid" style="margin-top: var(--space-5)">
+          <div class="tile"><span class="tag">Foto: coluna</span></div>
+          <div class="rule"><span class="numeral">01</span><h3>Conversa</h3><span class="caption">Você conta seu objetivo pelo WhatsApp.</span></div>
+          <ul class="list"><li>Reformer, cadillac, chair e barrel</li><li>Instrutora formada em fisioterapia</li></ul>
+        </div>
+      </section>
+
+      <section class="group field-dark">
+        <p class="eyebrow">Links &amp; stats (dark field)</p>
+        <nav class="row-start"><a class="link" href="#">Aulas</a><a class="link" href="#">Estúdio</a><a class="link" href="#">Planos</a><a class="link" href="#">Contato</a></nav>
+        <div class="row-start" style="margin-top: var(--space-6)"><div><strong class="stat">até 3</strong><span class="caption">alunos por turma</span></div><div><strong class="stat">50 min</strong><span class="caption">por aula</span></div></div>
+      </section>
+
+      <section class="group">
+        <p class="eyebrow">Icons</p>
+        <span class="icon"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="#fff" stroke-width="2"/></svg></span>
+      </section>
+    </main>
+  </body>
+</html>

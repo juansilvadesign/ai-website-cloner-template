@@ -1,0 +1,13 @@
+/* planos */
+.zp-planos{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.zp-plano{background:var(--zp-card);border-radius:18px;padding:32px 28px;display:flex;flex-direction:column;gap:14px;border:1.5px solid transparent}
+.zp-plano--top{border-color:var(--zp-teal);position:relative}
+.zp-plano--top::before{content:"Mais escolhido";position:absolute;top:-12px;left:28px;background:var(--zp-teal);color:#fff;
+  font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.35em .9em;border-radius:999px}
+.zp-plano h3{font-size:1.5rem}
+.zp-preco{font-family:var(--zp-serif);font-size:2.8rem;line-height:1}
+.zp-preco small{font-family:var(--zp-sans);font-size:.85rem;color:var(--zp-mute)}
+.zp-plano ul{margin:0;padding-left:1.1em;color:var(--zp-mute);font-size:.9rem;flex:1}
+.zp-exp{margin-top:28px;background:var(--zp-dark);color:#e9efed;border-radius:18px;padding:28px 32px;display:flex;
+  justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.zp-exp h3{font-size:1.6rem}.zp-exp p{margin:4px 0 0;opacity:.75;font-size:.92rem}

@@ -31,9 +31,11 @@ import { capiaClone } from "../../clones/capia/clone.config";
 import { grauOticaClone } from "../../clones/grau-otica/clone.config";
 import { zeromrrClubClone } from "../../clones/zeromrr-club/clone.config";
 import { sales4lawClone } from "../../clones/sales4law-com-br/clone.config";
+import { zaniPilatesClone } from "../../clones/zani-pilates/clone.config";
 
 /** Every registered clone, newest extraction first. */
 export const allClones: Clone[] = [
+  zaniPilatesClone,
   sales4lawClone,
   zeromrrClubClone,
   capiaClone,

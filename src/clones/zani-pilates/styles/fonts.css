@@ -1,0 +1,9 @@
+/* Self-hosted copies of the Google Fonts files the original links
+   (Fraunces opsz 9..144 wght 400/600 + italic 400; Manrope 400/500/700),
+   latin subset only — the page is pt-BR, fully covered by U+0000-00FF + U+2212. */
+@font-face{font-family:"Fraunces";font-style:normal;font-weight:400 600;font-display:swap;
+  src:url("/clones/zani-pilates/fonts/fraunces-latin.woff2") format("woff2")}
+@font-face{font-family:"Fraunces";font-style:italic;font-weight:400;font-display:swap;
+  src:url("/clones/zani-pilates/fonts/fraunces-italic-latin.woff2") format("woff2")}
+@font-face{font-family:"Manrope";font-style:normal;font-weight:400 700;font-display:swap;
+  src:url("/clones/zani-pilates/fonts/manrope-latin.woff2") format("woff2")}

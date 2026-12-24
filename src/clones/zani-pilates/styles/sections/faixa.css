@@ -1,0 +1,5 @@
+/* faixa */
+.zp-band{background:var(--zp-dark);color:#e9efed;padding-block:34px}
+.zp-band .zp-wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.zp-band strong{display:block;font-family:var(--zp-serif);font-size:2rem;font-weight:400;color:#7fd3c8}
+.zp-band span{font-size:.85rem;opacity:.75}

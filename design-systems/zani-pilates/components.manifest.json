@@ -1,0 +1,423 @@
+{
+  "schemaVersion": 1,
+  "brandId": "zani-pilates",
+  "source": {
+    "componentsHtml": "components.html",
+    "tokensCss": "tokens.css"
+  },
+  "fixture": {
+    "title": "Zani Pilates — components",
+    "styleBlockCount": 1,
+    "selectorCount": 37,
+    "classCount": 25,
+    "elementCount": 26
+  },
+  "tokens": {
+    "declared": [
+      "--accent",
+      "--accent-active",
+      "--accent-hover",
+      "--accent-on",
+      "--bg",
+      "--border",
+      "--border-soft",
+      "--container-gutter-desktop",
+      "--container-gutter-phone",
+      "--container-gutter-tablet",
+      "--container-max",
+      "--danger",
+      "--ease-standard",
+      "--elev-flat",
+      "--elev-raised",
+      "--elev-ring",
+      "--fg",
+      "--fg-2",
+      "--focus-ring",
+      "--font-body",
+      "--font-display",
+      "--font-mono",
+      "--leading-body",
+      "--leading-tight",
+      "--meta",
+      "--motion-base",
+      "--motion-fast",
+      "--muted",
+      "--radius-lg",
+      "--radius-md",
+      "--radius-pill",
+      "--radius-sm",
+      "--section-y-desktop",
+      "--section-y-phone",
+      "--section-y-tablet",
+      "--space-1",
+      "--space-12",
+      "--space-2",
+      "--space-3",
+      "--space-4",
+      "--space-5",
+      "--space-6",
+      "--space-8",
+      "--success",
+      "--surface",
+      "--surface-warm",
+      "--text-2xl",
+      "--text-3xl",
+      "--text-4xl",
+      "--text-base",
+      "--text-lg",
+      "--text-sm",
+      "--text-xl",
+      "--text-xs",
+      "--tracking-display",
+      "--warn"
+    ],
+    "referenced": [
+      "--accent",
+      "--accent-hover",
+      "--accent-on",
+      "--bg",
+      "--border",
+      "--container-gutter-desktop",
+      "--container-max",
+      "--ease-standard",
+      "--elev-raised",
+      "--fg",
+      "--focus-ring",
+      "--font-body",
+      "--font-display",
+      "--leading-body",
+      "--leading-tight",
+      "--motion-base",
+      "--muted",
+      "--radius-md",
+      "--radius-pill",
+      "--radius-sm",
+      "--section-y-tablet",
+      "--space-12",
+      "--space-2",
+      "--space-3",
+      "--space-4",
+      "--space-5",
+      "--space-6",
+      "--space-8",
+      "--success",
+      "--surface",
+      "--surface-warm",
+      "--text-2xl",
+      "--text-3xl",
+      "--text-4xl",
+      "--text-base",
+      "--text-lg",
+      "--text-sm",
+      "--text-xl",
+      "--text-xs",
+      "--tracking-display"
+    ],
+    "unusedDeclared": [
+      "--accent-active",
+      "--border-soft",
+      "--container-gutter-phone",
+      "--container-gutter-tablet",
+      "--danger",
+      "--elev-flat",
+      "--elev-ring",
+      "--fg-2",
+      "--font-mono",
+      "--meta",
+      "--motion-fast",
+      "--radius-lg",
+      "--section-y-desktop",
+      "--section-y-phone",
+      "--space-1",
+      "--warn"
+    ],
+    "undeclaredReferenced": []
+  },
+  "selectors": [
+    ".badge",
+    ".btn",
+    ".btn-secondary",
+    ".btn-secondary:hover",
+    ".btn:focus-visible",
+    ".btn:hover",
+    ".caption",
+    ".card",
+    ".card-dashed",
+    ".card-featured",
+    ".card-price",
+    ".card-price small",
+    ".chip",
+    ".chip b",
+    ".container",
+    ".eyebrow",
+    ".field-dark",
+    ".grid",
+    ".group",
+    ".icon",
+    ".lead",
+    ".list",
+    ".list li",
+    ".list li::before",
+    ".numeral",
+    ".row-start",
+    ".rule",
+    ".stat",
+    ".tag",
+    ".tile",
+    "a.link",
+    "a.link:hover",
+    "body",
+    "h1.display",
+    "h2",
+    "h2 em",
+    "h3"
+  ],
+  "classes": [
+    "badge",
+    "btn",
+    "btn-secondary",
+    "caption",
+    "card",
+    "card-dashed",
+    "card-featured",
+    "card-price",
+    "chip",
+    "container",
+    "display",
+    "eyebrow",
+    "field-dark",
+    "grid",
+    "group",
+    "icon",
+    "lead",
+    "link",
+    "list",
+    "numeral",
+    "row-start",
+    "rule",
+    "stat",
+    "tag",
+    "tile"
+  ],
+  "elements": [
+    "a",
+    "b",
+    "body",
+    "button",
+    "circle",
+    "div",
+    "em",
+    "h1",
+    "h2",
+    "h3",
+    "head",
+    "html",
+    "li",
+    "link",
+    "main",
+    "meta",
+    "nav",
+    "p",
+    "section",
+    "small",
+    "span",
+    "strong",
+    "style",
+    "svg",
+    "title",
+    "ul"
+  ],
+  "groups": [
+    {
+      "id": "buttons",
+      "label": "Buttons and calls to action",
+      "present": true,
+      "selectors": [
+        ".btn",
+        ".btn-secondary",
+        ".btn-secondary:hover",
+        ".btn:focus-visible",
+        ".btn:hover"
+      ],
+      "classes": [
+        "btn",
+        "btn-secondary"
+      ],
+      "elements": [
+        "button"
+      ],
+      "tokenReferences": [
+        "--accent-hover",
+        "--fg"
+      ]
+    },
+    {
+      "id": "inputs",
+      "label": "Form fields and controls",
+      "present": true,
+      "selectors": [
+        ".field-dark"
+      ],
+      "classes": [
+        "field-dark"
+      ],
+      "elements": [],
+      "tokenReferences": []
+    },
+    {
+      "id": "cards",
+      "label": "Cards and panels",
+      "present": true,
+      "selectors": [
+        ".card",
+        ".card-dashed",
+        ".card-featured",
+        ".card-price",
+        ".card-price small",
+        ".tile"
+      ],
+      "classes": [
+        "card",
+        "card-dashed",
+        "card-featured",
+        "card-price",
+        "tile"
+      ],
+      "elements": [],
+      "tokenReferences": [
+        "--border",
+        "--font-display",
+        "--radius-md",
+        "--space-4",
+        "--space-8",
+        "--surface"
+      ]
+    },
+    {
+      "id": "badges",
+      "label": "Badges, chips, and status labels",
+      "present": true,
+      "selectors": [
+        ".badge",
+        ".chip",
+        ".chip b",
+        ".tag"
+      ],
+      "classes": [
+        "badge",
+        "chip",
+        "tag"
+      ],
+      "elements": [],
+      "tokenReferences": [
+        "--accent",
+        "--accent-on",
+        "--radius-pill"
+      ]
+    },
+    {
+      "id": "links",
+      "label": "Links and inline actions",
+      "present": true,
+      "selectors": [
+        "a.link",
+        "a.link:hover"
+      ],
+      "classes": [
+        "link"
+      ],
+      "elements": [
+        "a"
+      ],
+      "tokenReferences": [
+        "--text-sm"
+      ]
+    },
+    {
+      "id": "keyboard",
+      "label": "Keyboard hints",
+      "present": false,
+      "selectors": [],
+      "classes": [],
+      "elements": [],
+      "tokenReferences": []
+    },
+    {
+      "id": "icons",
+      "label": "Icon slots",
+      "present": true,
+      "selectors": [
+        ".icon"
+      ],
+      "classes": [
+        "icon"
+      ],
+      "elements": [
+        "svg"
+      ],
+      "tokenReferences": []
+    },
+    {
+      "id": "typography",
+      "label": "Typography scale and text utilities",
+      "present": true,
+      "selectors": [
+        ".eyebrow",
+        ".lead",
+        "h1.display",
+        "h2",
+        "h2 em",
+        "h3"
+      ],
+      "classes": [
+        "caption",
+        "eyebrow",
+        "lead"
+      ],
+      "elements": [
+        "h1",
+        "h2",
+        "h3",
+        "p"
+      ],
+      "tokenReferences": [
+        "--accent",
+        "--font-display",
+        "--leading-tight",
+        "--space-2",
+        "--space-3",
+        "--text-2xl",
+        "--text-lg",
+        "--text-xs",
+        "--tracking-display"
+      ]
+    },
+    {
+      "id": "layout",
+      "label": "Layout primitives",
+      "present": true,
+      "selectors": [
+        ".container",
+        ".row-start"
+      ],
+      "classes": [
+        "container",
+        "grid",
+        "row-start"
+      ],
+      "elements": [
+        "main",
+        "nav",
+        "section"
+      ],
+      "tokenReferences": [
+        "--space-3"
+      ]
+    }
+  ],
+  "literals": {
+    "colorExpressions": 6,
+    "pixelValues": 16,
+    "hardcodedFontFamilies": 0
+  }
+}

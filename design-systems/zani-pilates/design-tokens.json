@@ -1,0 +1,699 @@
+{
+  "schemaVersion": 1,
+  "format": "od-design-tokens/v1",
+  "contract": "TOKEN_SCHEMA",
+  "generatedAt": "2026-12-24T05:51:05.632Z",
+  "source": {
+    "tokensCss": "tokens.css",
+    "tokenContractReport": "source/token-contract.report.json"
+  },
+  "summary": {
+    "total": 56,
+    "byConfidence": {
+      "high": 39,
+      "alias": 3,
+      "fallback": 10,
+      "derived": 4
+    },
+    "byLayer": {
+      "A1-identity": 8,
+      "B-slot": 4,
+      "A2": 26,
+      "A1-structure": 18
+    }
+  },
+  "tokens": [
+    {
+      "name": "--bg",
+      "value": "#f5f3ee",
+      "type": "color",
+      "layer": "A1-identity",
+      "confidence": "high",
+      "reason": "Page canvas; also the hero's fade-to colour.",
+      "sources": [
+        "index.html <style> :root --zp-bg:#f5f3ee; body{background:var(--zp-bg)}",
+        "tokens.css:8"
+      ]
+    },
+    {
+      "name": "--surface",
+      "value": "#fff",
+      "type": "color",
+      "layer": "A1-identity",
+      "confidence": "high",
+      "reason": "Cards (aulas, planos) and the white studio section.",
+      "sources": [
+        "index.html <style> :root --zp-card:#fff; .zp-studio{background:#fff}",
+        "tokens.css:9"
+      ]
+    },
+    {
+      "name": "--surface-warm",
+      "value": "#0f1a19",
+      "type": "color",
+      "layer": "B-slot",
+      "confidence": "high",
+      "reason": "The dark tier: stats band, free-class banner and contact section.",
+      "sources": [
+        "index.html <style> :root --zp-dark:#0f1a19; .zp-band, .zp-exp, .zp-contato",
+        "tokens.css:10"
+      ]
+    },
+    {
+      "name": "--fg",
+      "value": "#14211f",
+      "type": "color",
+      "layer": "A1-identity",
+      "confidence": "high",
+      "reason": "Body ink, ghost-button stroke and its hover fill.",
+      "sources": [
+        "index.html <style> :root --zp-ink:#14211f; body{color:var(--zp-ink)}",
+        "tokens.css:13"
+      ]
+    },
+    {
+      "name": "--fg-2",
+      "value": "var(--fg)",
+      "type": "color",
+      "layer": "B-slot",
+      "confidence": "alias",
+      "reason": "B-slot aliased to sibling (Secondary text tier (kami dark-warm).)",
+      "sources": [
+        "token-schema.ts",
+        "tokens.css:14"
+      ]
+    },
+    {
+      "name": "--muted",
+      "value": "#5d6b68",
+      "type": "color",
+      "layer": "A1-identity",
+      "confidence": "high",
+      "reason": "Supporting copy: section ledes, card text, plan bullets, footer.",
+      "sources": [
+        "index.html <style> :root --zp-mute:#5d6b68",
+        "tokens.css:15"
+      ]
+    },
+    {
+      "name": "--meta",
+      "value": "var(--muted)",
+      "type": "color",
+      "layer": "B-slot",
+      "confidence": "alias",
+      "reason": "B-slot aliased to sibling (Tertiary FG / metadata tier (kami stone).)",
+      "sources": [
+        "token-schema.ts",
+        "tokens.css:16"
+      ]
+    },
+    {
+      "name": "--border",
+      "value": "#dcd8cf",
+      "type": "color",
+      "layer": "A1-identity",
+      "confidence": "high",
+      "reason": "Hairlines: step dividers, FAQ rows, dashed testimonial cards.",
+      "sources": [
+        "index.html <style> :root --zp-line:#dcd8cf",
+        "tokens.css:19"
+      ]
+    },
+    {
+      "name": "--border-soft",
+      "value": "var(--border)",
+      "type": "color",
+      "layer": "B-slot",
+      "confidence": "alias",
+      "reason": "B-slot aliased to sibling (Inner row separator that should not visually compete.)",
+      "sources": [
+        "token-schema.ts",
+        "tokens.css:20"
+      ]
+    },
+    {
+      "name": "--accent",
+      "value": "#1e8a7e",
+      "type": "color",
+      "layer": "A1-identity",
+      "confidence": "high",
+      "reason": "Teal: primary buttons, eyebrows, italic emphasis in every H2, hero wordmark, step numerals, featured-plan ring.",
+      "sources": [
+        "index.html <style> :root --zp-teal:#1e8a7e",
+        "tokens.css:23"
+      ]
+    },
+    {
+      "name": "--accent-on",
+      "value": "#fff",
+      "type": "color",
+      "layer": "A2",
+      "confidence": "high",
+      "reason": "Text on teal buttons and the 'Mais escolhido' badge.",
+      "sources": [
+        "index.html <style> .zp-btn{color:#fff}; .zp-plano--top::before{color:#fff}",
+        "tokens.css:24"
+      ]
+    },
+    {
+      "name": "--accent-hover",
+      "value": "#0f5f57",
+      "type": "color",
+      "layer": "A2",
+      "confidence": "high",
+      "reason": "Primary button hover background.",
+      "sources": [
+        "index.html <style> :root --zp-teal-d:#0f5f57; .zp-btn:hover{background:var(--zp-teal-d)}",
+        "tokens.css:25"
+      ]
+    },
+    {
+      "name": "--accent-active",
+      "value": "color-mix(in oklab, var(--accent), black 14%)",
+      "type": "color",
+      "layer": "A2",
+      "confidence": "fallback",
+      "reason": "OpenDesign A2 default (Active state for elements using --accent as bg.)",
+      "sources": [
+        "_schema/defaults.css",
+        "tokens.css:26"
+      ]
+    },
+    {
+      "name": "--success",
+      "value": "#25d366",
+      "type": "color",
+      "layer": "A2",
+      "confidence": "derived",
+      "reason": "The only green outside the brand teal is the floating WhatsApp button; kept as the success hue.",
+      "sources": [
+        "index.html <style> .zp-wa{background:#25d366}",
+        "tokens.css:29"
+      ]
+    },
+    {
+      "name": "--warn",
+      "value": "#eab308",
+      "type": "color",
+      "layer": "A2",
+      "confidence": "fallback",
+      "reason": "OpenDesign A2 default (Warning state.)",
+      "sources": [
+        "_schema/defaults.css",
+        "tokens.css:30"
+      ]
+    },
+    {
+      "name": "--danger",
+      "value": "#dc2626",
+      "type": "color",
+      "layer": "A2",
+      "confidence": "fallback",
+      "reason": "OpenDesign A2 default (Danger state.)",
+      "sources": [
+        "_schema/defaults.css",
+        "tokens.css:31"
+      ]
+    },
+    {
+      "name": "--font-display",
+      "value": "\"Fraunces\", Georgia, serif",
+      "type": "fontFamily",
+      "layer": "A1-identity",
+      "confidence": "high",
+      "reason": "Headings, logo, stats, prices, step numerals, testimonials, FAQ questions; 400 and 600 (wordmark) plus 400 italic for emphasis.",
+      "sources": [
+        "index.html <style> :root --zp-serif; Google Fonts link Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400",
+        "tokens.css:34"
+      ]
+    },
+    {
+      "name": "--font-body",
+      "value": "\"Manrope\", system-ui, sans-serif",
+      "type": "fontFamily",
+      "layer": "A1-identity",
+      "confidence": "high",
+      "reason": "Body, buttons, nav, eyebrows and the (deliberately small) H1; weights 400/500/700.",
+      "sources": [
+        "index.html <style> :root --zp-sans; body{font:16px/1.6 var(--zp-sans)}",
+        "tokens.css:35"
+      ]
+    },
+    {
+      "name": "--font-mono",
+      "value": "ui-monospace, \"SF Mono\", \"JetBrains Mono\", Menlo, Monaco, Consolas, monospace",
+      "type": "fontFamily",
+      "layer": "A2",
+      "confidence": "fallback",
+      "reason": "OpenDesign A2 default (Monospace font stack — used by kbd, code, tabular metrics.)",
+      "sources": [
+        "_schema/defaults.css",
+        "tokens.css:36"
+      ]
+    },
+    {
+      "name": "--text-xs",
+      "value": "0.75rem",
+      "type": "dimension",
+      "layer": "A1-structure",
+      "confidence": "high",
+      "reason": "Eyebrow labels (uppercase, .16em tracking).",
+      "sources": [
+        "index.html <style> .zp-eyebrow{font-size:.75rem}",
+        "tokens.css:39"
+      ]
+    },
+    {
+      "name": "--text-sm",
+      "value": "0.88rem",
+      "type": "dimension",
+      "layer": "A1-structure",
+      "confidence": "high",
+      "reason": "Nav links; the .82–.92rem band covers card copy, chips and buttons.",
+      "sources": [
+        "index.html <style> .zp-links{font-size:.88rem}; .zp-aula p{font-size:.9rem}",
+        "tokens.css:40"
+      ]
+    },
+    {
+      "name": "--text-base",
+      "value": "16px",
+      "type": "dimension",
+      "layer": "A1-structure",
+      "confidence": "high",
+      "reason": "Body baseline.",
+      "sources": [
+        "index.html <style> body{font:16px/1.6 …}",
+        "tokens.css:41"
+      ]
+    },
+    {
+      "name": "--text-lg",
+      "value": "1.45rem",
+      "type": "dimension",
+      "layer": "A1-structure",
+      "confidence": "high",
+      "reason": "Card H3 and the logo (1.3–1.6rem band: step/FAQ/plan/banner titles).",
+      "sources": [
+        "index.html <style> .zp-aula h3{font-size:1.45rem}; .zp-logo{font-size:1.45rem}",
+        "tokens.css:42"
+      ]
+    },
+    {
+      "name": "--text-xl",
+      "value": "2rem",
+      "type": "dimension",
+      "layer": "A1-structure",
+      "confidence": "high",
+      "reason": "Stats-band figures; also the floor of the section H2 clamp.",
+      "sources": [
+        "index.html <style> .zp-band strong{font-size:2rem}",
+        "tokens.css:43"
+      ]
+    },
+    {
+      "name": "--text-2xl",
+      "value": "clamp(2rem, 4.6vw, 3.6rem)",
+      "type": "dimension",
+      "layer": "A1-structure",
+      "confidence": "high",
+      "reason": "Section titles (resolves to 57.6px at 1440, 35.3px at 768, 32px at 390).",
+      "sources": [
+        "index.html <style> h2{font-size:clamp(2rem,4.6vw,3.6rem)}; computed h2 57.6px @1440",
+        "tokens.css:44"
+      ]
+    },
+    {
+      "name": "--text-3xl",
+      "value": "3rem",
+      "type": "dimension",
+      "layer": "A1-structure",
+      "confidence": "derived",
+      "reason": "Largest non-hero type: step numerals (prices 2.8rem). The real H1 is a 1.05rem sans lede — the visual H1 is the wordmark.",
+      "sources": [
+        "index.html <style> .zp-step b{font-size:3rem}; .zp-preco{font-size:2.8rem}",
+        "tokens.css:45"
+      ]
+    },
+    {
+      "name": "--text-4xl",
+      "value": "clamp(7rem, 24vw, 22rem)",
+      "type": "dimension",
+      "layer": "A1-structure",
+      "confidence": "high",
+      "reason": "Hero wordmark 'Zani' (345.6px at 1440; 34vw on phones).",
+      "sources": [
+        "index.html <style> .zp-word{font-size:clamp(7rem,24vw,22rem)}; computed 345.6px @1440",
+        "tokens.css:46"
+      ]
+    },
+    {
+      "name": "--leading-body",
+      "value": "1.6",
+      "type": "number",
+      "layer": "A1-structure",
+      "confidence": "high",
+      "reason": "Body line height.",
+      "sources": [
+        "index.html <style> body{font:16px/1.6 …}",
+        "tokens.css:49"
+      ]
+    },
+    {
+      "name": "--leading-tight",
+      "value": "1.05",
+      "type": "number",
+      "layer": "A1-structure",
+      "confidence": "high",
+      "reason": "All serif headings.",
+      "sources": [
+        "index.html <style> h1,h2,h3{line-height:1.05}",
+        "tokens.css:50"
+      ]
+    },
+    {
+      "name": "--tracking-display",
+      "value": "-0.02em",
+      "type": "dimension",
+      "layer": "A1-structure",
+      "confidence": "high",
+      "reason": "Section H2 tracking (the wordmark goes to -.05em).",
+      "sources": [
+        "index.html <style> h2{letter-spacing:-.02em}",
+        "tokens.css:51"
+      ]
+    },
+    {
+      "name": "--space-1",
+      "value": "4px",
+      "type": "dimension",
+      "layer": "A2",
+      "confidence": "fallback",
+      "reason": "OpenDesign A2 default (Base spacing — 4px tier.)",
+      "sources": [
+        "_schema/defaults.css",
+        "tokens.css:54"
+      ]
+    },
+    {
+      "name": "--space-2",
+      "value": "8px",
+      "type": "dimension",
+      "layer": "A2",
+      "confidence": "fallback",
+      "reason": "OpenDesign A2 default (Base spacing — 8px tier.)",
+      "sources": [
+        "_schema/defaults.css",
+        "tokens.css:55"
+      ]
+    },
+    {
+      "name": "--space-3",
+      "value": "12px",
+      "type": "dimension",
+      "layer": "A2",
+      "confidence": "high",
+      "reason": "CTA row gap.",
+      "sources": [
+        "index.html <style> .zp-ctas{gap:12px}",
+        "tokens.css:56"
+      ]
+    },
+    {
+      "name": "--space-4",
+      "value": "14px",
+      "type": "dimension",
+      "layer": "A2",
+      "confidence": "high",
+      "reason": "Gallery gap, checklist gap, plan-card stack gap.",
+      "sources": [
+        "index.html <style> .zp-gal{gap:14px}; .zp-list{gap:14px}; .zp-plano{gap:14px}",
+        "tokens.css:57"
+      ]
+    },
+    {
+      "name": "--space-5",
+      "value": "20px",
+      "type": "dimension",
+      "layer": "A2",
+      "confidence": "high",
+      "reason": "Card grid gaps (aulas, planos, depoimentos).",
+      "sources": [
+        "index.html <style> .zp-aulas, .zp-planos, .zp-deps{gap:20px}",
+        "tokens.css:58"
+      ]
+    },
+    {
+      "name": "--space-6",
+      "value": "24px",
+      "type": "dimension",
+      "layer": "A2",
+      "confidence": "high",
+      "reason": "Container gutter, nav gap, band gap.",
+      "sources": [
+        "index.html <style> .zp-wrap{padding-inline:24px}; .zp-band .zp-wrap{gap:24px}",
+        "tokens.css:59"
+      ]
+    },
+    {
+      "name": "--space-8",
+      "value": "32px",
+      "type": "dimension",
+      "layer": "A2",
+      "confidence": "high",
+      "reason": "Section-head gap, hero row gap.",
+      "sources": [
+        "index.html <style> .zp-head{gap:32px}; .zp-hero-row{gap:32px}",
+        "tokens.css:60"
+      ]
+    },
+    {
+      "name": "--space-12",
+      "value": "48px",
+      "type": "dimension",
+      "layer": "A2",
+      "confidence": "high",
+      "reason": "Section-head bottom margin, hero bottom padding.",
+      "sources": [
+        "index.html <style> .zp-head{margin-bottom:48px}; .zp-hero .zp-wrap{padding-bottom:48px}",
+        "tokens.css:61"
+      ]
+    },
+    {
+      "name": "--section-y-desktop",
+      "value": "120px",
+      "type": "dimension",
+      "layer": "A1-structure",
+      "confidence": "high",
+      "reason": "Clamp ceiling of section padding.",
+      "sources": [
+        "index.html <style> section{padding-block:clamp(64px,10vw,120px)}",
+        "tokens.css:64"
+      ]
+    },
+    {
+      "name": "--section-y-tablet",
+      "value": "clamp(64px, 10vw, 120px)",
+      "type": "dimension",
+      "layer": "A1-structure",
+      "confidence": "high",
+      "reason": "The fluid section padding itself (76.8px at 768).",
+      "sources": [
+        "index.html <style> section{padding-block:clamp(64px,10vw,120px)}",
+        "tokens.css:65"
+      ]
+    },
+    {
+      "name": "--section-y-phone",
+      "value": "64px",
+      "type": "dimension",
+      "layer": "A1-structure",
+      "confidence": "high",
+      "reason": "Clamp floor of section padding.",
+      "sources": [
+        "index.html <style> section{padding-block:clamp(64px,10vw,120px)}",
+        "tokens.css:66"
+      ]
+    },
+    {
+      "name": "--radius-sm",
+      "value": "6px",
+      "type": "dimension",
+      "layer": "A2",
+      "confidence": "high",
+      "reason": "Photo-placeholder labels.",
+      "sources": [
+        "index.html <style> .zp-ph span{border-radius:6px}",
+        "tokens.css:69"
+      ]
+    },
+    {
+      "name": "--radius-md",
+      "value": "18px",
+      "type": "dimension",
+      "layer": "A2",
+      "confidence": "high",
+      "reason": "Every card: aulas, planos, testimonials, free-class banner, map.",
+      "sources": [
+        "index.html <style> .zp-aula, .zp-plano, .zp-dep, .zp-exp, .zp-map{border-radius:18px}",
+        "tokens.css:70"
+      ]
+    },
+    {
+      "name": "--radius-lg",
+      "value": "18px",
+      "type": "dimension",
+      "layer": "A2",
+      "confidence": "derived",
+      "reason": "No larger radius exists; featured containers reuse the card radius.",
+      "sources": [
+        "index.html <style> .zp-exp{border-radius:18px}",
+        "tokens.css:71"
+      ]
+    },
+    {
+      "name": "--radius-pill",
+      "value": "999px",
+      "type": "dimension",
+      "layer": "A2",
+      "confidence": "high",
+      "reason": "Buttons, rating chip, 'Mais escolhido' badge.",
+      "sources": [
+        "index.html <style> .zp-btn, .zp-chip, .zp-plano--top::before{border-radius:999px}",
+        "tokens.css:72"
+      ]
+    },
+    {
+      "name": "--elev-flat",
+      "value": "none",
+      "type": "shadow",
+      "layer": "A2",
+      "confidence": "fallback",
+      "reason": "OpenDesign A2 default (No elevation.)",
+      "sources": [
+        "_schema/defaults.css",
+        "tokens.css:75"
+      ]
+    },
+    {
+      "name": "--elev-ring",
+      "value": "0 0 0 1px var(--border)",
+      "type": "shadow",
+      "layer": "A2",
+      "confidence": "fallback",
+      "reason": "OpenDesign A2 default (Hairline ring (1px box-shadow border).)",
+      "sources": [
+        "_schema/defaults.css",
+        "tokens.css:76"
+      ]
+    },
+    {
+      "name": "--elev-raised",
+      "value": "0 8px 24px rgba(0, 0, 0, .18)",
+      "type": "shadow",
+      "layer": "A2",
+      "confidence": "high",
+      "reason": "The only shadow: the floating WhatsApp button.",
+      "sources": [
+        "index.html <style> .zp-wa{box-shadow:0 8px 24px rgba(0,0,0,.18)}",
+        "tokens.css:77"
+      ]
+    },
+    {
+      "name": "--focus-ring",
+      "value": "0 0 0 3px color-mix(in oklab, var(--accent), transparent 70%)",
+      "type": "shadow",
+      "layer": "A2",
+      "confidence": "fallback",
+      "reason": "OpenDesign A2 default (Keyboard focus indicator.)",
+      "sources": [
+        "_schema/defaults.css",
+        "tokens.css:80"
+      ]
+    },
+    {
+      "name": "--motion-fast",
+      "value": "150ms",
+      "type": "duration",
+      "layer": "A2",
+      "confidence": "fallback",
+      "reason": "OpenDesign A2 default (Hover / micro-state duration.)",
+      "sources": [
+        "_schema/defaults.css",
+        "tokens.css:83"
+      ]
+    },
+    {
+      "name": "--motion-base",
+      "value": "200ms",
+      "type": "duration",
+      "layer": "A2",
+      "confidence": "high",
+      "reason": "Button background transition.",
+      "sources": [
+        "index.html <style> .zp-btn{transition:background .2s}",
+        "tokens.css:84"
+      ]
+    },
+    {
+      "name": "--ease-standard",
+      "value": "ease",
+      "type": "cubicBezier",
+      "layer": "A2",
+      "confidence": "derived",
+      "reason": "The transition names no timing function, so it runs on the CSS default.",
+      "sources": [
+        "index.html <style> .zp-btn{transition:background .2s}",
+        "tokens.css:85"
+      ]
+    },
+    {
+      "name": "--container-max",
+      "value": "1200px",
+      "type": "dimension",
+      "layer": "A1-structure",
+      "confidence": "high",
+      "reason": "The single content container.",
+      "sources": [
+        "index.html <style> .zp-wrap{max-width:1200px}",
+        "tokens.css:88"
+      ]
+    },
+    {
+      "name": "--container-gutter-desktop",
+      "value": "24px",
+      "type": "dimension",
+      "layer": "A1-structure",
+      "confidence": "high",
+      "reason": "One gutter at every width.",
+      "sources": [
+        "index.html <style> .zp-wrap{padding-inline:24px}",
+        "tokens.css:89"
+      ]
+    },
+    {
+      "name": "--container-gutter-tablet",
+      "value": "24px",
+      "type": "dimension",
+      "layer": "A1-structure",
+      "confidence": "high",
+      "reason": "One gutter at every width.",
+      "sources": [
+        "index.html <style> .zp-wrap{padding-inline:24px}",
+        "tokens.css:90"
+      ]
+    },
+    {
+      "name": "--container-gutter-phone",
+      "value": "24px",
+      "type": "dimension",
+      "layer": "A1-structure",
+      "confidence": "high",
+      "reason": "One gutter at every width.",
+      "sources": [
+        "index.html <style> .zp-wrap{padding-inline:24px}",
+        "tokens.css:91"
+      ]
+    }
+  ]
+}

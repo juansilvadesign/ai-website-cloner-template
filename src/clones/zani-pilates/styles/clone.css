@@ -1,0 +1,21 @@
+/* Zani Pilates clone — stylesheet entry.
+   The original is one hand-written inline sheet whose rules lean on source
+   order (e.g. .zp-btn--ghost after .zp-btn, the two @media blocks last), so
+   the clone keeps that order: tokens, fonts, the shared reset, the base, each
+   section in page order, then the responsive block. Rules stay global and
+   zp-prefixed exactly as in the source. */
+@import "../../../../design-systems/zani-pilates/tokens.css";
+@import "./fonts.css";
+@import "../../../styles/reset.css";
+@import "./base.css";
+@import "./sections/nav.css";
+@import "./sections/hero.css";
+@import "./sections/faixa.css";
+@import "./sections/aulas.css";
+@import "./sections/como-funciona.css";
+@import "./sections/estudio.css";
+@import "./sections/planos.css";
+@import "./sections/depoimentos.css";
+@import "./sections/faq.css";
+@import "./sections/contato.css";
+@import "./sections/responsive.css";

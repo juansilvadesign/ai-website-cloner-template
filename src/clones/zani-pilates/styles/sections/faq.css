@@ -1,0 +1,7 @@
+/* faq */
+.zp-faq{max-width:820px}
+.zp-faq details{border-bottom:1px solid var(--zp-line);padding:22px 0}
+.zp-faq summary{cursor:pointer;font-family:var(--zp-serif);font-size:1.3rem;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.zp-faq summary::after{content:"+";color:var(--zp-teal);font-size:1.6rem;line-height:1}
+.zp-faq details[open] summary::after{content:"−"}
+.zp-faq p{color:var(--zp-mute);margin:12px 0 0}

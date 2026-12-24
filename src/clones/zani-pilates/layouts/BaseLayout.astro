@@ -1,0 +1,53 @@
+---
+import "../styles/clone.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = "Pilates em Porto Alegre, Nonoai | Zani Pilates",
+  description = "Pilates em aparelho no Nonoai, zona sul de Porto Alegre. Turmas de até 3 alunos, aula experimental gratuita e horários das 6h às 21h.",
+} = Astro.props;
+
+// Verbatim from the original <head>.
+const localBusiness = {
+  "@context": "https://schema.org",
+  "@type": "SportsActivityLocation",
+  name: "Zani Pilates",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "Rua Dr. Ney Cabral, 30, sala 201",
+    addressLocality: "Porto Alegre",
+    addressRegion: "RS",
+    postalCode: "91720-490",
+    addressCountry: "BR",
+  },
+  geo: { "@type": "GeoCoordinates", latitude: -30.0851761, longitude: -51.2143297 },
+  telephone: "+55-51-99999-0000",
+  sameAs: ["https://www.instagram.com/pilateszani/"],
+};
+const img = "/clones/zani-pilates/img";
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <!-- The original is a sales preview and ships noindex; the clone keeps it. -->
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="canonical" href="https://zani-pilates.vercel.app/" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/clones/zani-pilates/fonts/fraunces-latin.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/clones/zani-pilates/fonts/manrope-latin.woff2" />
+    <link rel="preload" as="image" href={`${img}/pilates-porto-alegre-nonoai.webp`} media="(min-width: 761px)" />
+    <link rel="preload" as="image" href={`${img}/pilates-porto-alegre-nonoai-mobile.webp`} media="(max-width: 760px)" />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(localBusiness)} />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

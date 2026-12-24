@@ -1,0 +1,22 @@
+---
+/** "Contato": dark section, contact list + CTA beside a greyscaled Google Maps embed (2 → 1 columns ≤960px). Styles: styles/sections/contato.css. */
+import { msg, waLink } from "../data/contato";
+---
+
+<section class="zp-contato" id="contato">
+  <div class="zp-wrap">
+    <div>
+      <p class="zp-eyebrow" style="color:#7fd3c8">Contato</p>
+      <h2>Agende sua <em>aula experimental</em></h2>
+      <div class="zp-info">
+        <div><small>Endereço</small>Rua Dr. Ney Cabral, 30, sala 201<br />Nonoai, Porto Alegre, RS</div>
+        <div><small>Horário</small>Segunda a sexta, das 6h às 21h<br />Sábado, das 8h às 12h</div>
+        <div><small>WhatsApp</small>(51) 99999-0000</div>
+        <div><small>Instagram</small>@pilateszani</div>
+      </div>
+      <a class="zp-btn" href={waLink(msg.hello)}>Chamar no WhatsApp →</a>
+    </div>
+    <iframe class="zp-map" title="Mapa da Zani Pilates no Nonoai" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+      src="https://www.google.com/maps?q=Zani+Pilates,+Rua+Dr.+Ney+Cabral,+30,+Porto+Alegre&output=embed"></iframe>
+  </div>
+</section>

@@ -1,0 +1,28 @@
+---
+/** "Planos": three price cards (middle one ringed + "Mais escolhido" badge) and the dark free-class banner. Styles: styles/sections/planos.css. */
+import { msg, waLink } from "../data/contato";
+---
+
+<section id="planos">
+  <div class="zp-wrap">
+    <div class="zp-head">
+      <div><p class="zp-eyebrow">Planos</p><h2>Escolha a <em>frequência</em></h2></div>
+      <p>Valores mensais. Todos os planos incluem avaliação e reavaliação trimestral.</p>
+    </div>
+    <div class="zp-planos">
+      <div class="zp-plano"><h3>1x por semana</h3><div class="zp-preco">R$ 240<small>/mês</small></div>
+        <ul><li>4 aulas no mês</li><li>Horário fixo</li></ul>
+        <a class="zp-btn zp-btn--ghost" href={waLink(msg.plan1)}>Quero esse</a></div>
+      <div class="zp-plano zp-plano--top"><h3>2x por semana</h3><div class="zp-preco">R$ 380<small>/mês</small></div>
+        <ul><li>8 aulas no mês</li><li>Horários fixos</li><li>1 reposição por mês</li></ul>
+        <a class="zp-btn" href={waLink(msg.plan2)}>Quero esse</a></div>
+      <div class="zp-plano"><h3>3x por semana</h3><div class="zp-preco">R$ 490<small>/mês</small></div>
+        <ul><li>12 aulas no mês</li><li>Horários fixos</li><li>2 reposições por mês</li></ul>
+        <a class="zp-btn zp-btn--ghost" href={waLink(msg.plan3)}>Quero esse</a></div>
+    </div>
+    <div class="zp-exp">
+      <div><h3>Primeira aula é por nossa conta</h3><p>Aula experimental gratuita, com avaliação postural. Sem compromisso.</p></div>
+      <a class="zp-btn" href={waLink(msg.trial)}>Agendar pelo WhatsApp →</a>
+    </div>
+  </div>
+</section>
