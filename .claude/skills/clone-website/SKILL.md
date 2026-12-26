@@ -245,6 +245,27 @@ A large DOM dump does not replace looking at the page. If a read-only DOM
 snapshot lacks an API such as `document.fonts`, obtain the missing
 measurement from asset metadata instead.
 
+### The Platform Recipe
+
+First of all, ask what made the page:
+
+```bash
+npm run platform -- --original <source-url> --slug <slug>
+```
+
+For Webflow, Framer and WordPress it names the recipe to read
+([Webflow](references/webflow.md), [Framer](references/framer-and-motion.md),
+[WordPress](references/wordpress.md)), lists the traps that are on this page, and
+prints the widths at which the layout really changes. Read the recipe before
+extracting, and put each listed trap in the spec of its section. The widths replace
+the guess of 768px in the responsive sweep. It writes
+`docs/research/<slug>/platform.json`.
+
+Exit code `0` there is a recipe, `2` there is none, or the page could not be read.
+Without a recipe the widths are still worth using; the rest is the general steps.
+With several pages, ask for each one that looks different: a blog may be on another
+platform than the home.
+
 ### Screenshots
 - Take **full-page screenshots** at desktop (1440px) and mobile (390px) viewports
 - Save to `docs/design-references/` with names recording the route, viewport,
@@ -328,6 +349,7 @@ pause and observe:
 - Desktop: 1440px
 - Tablet: 768px
 - Mobile: 390px
+- Both sides of every width that `npm run platform` printed
 - At each width, note which sections change layout (column → stack, sidebar disappears, etc.) and at approximately which breakpoint the change occurs. Continue wider than the source design, then narrow around each transition.
 
 Save all findings to `docs/research/BEHAVIORS.md`. This is your behavior bible — reference it when writing every component spec.
@@ -336,9 +358,9 @@ Save all findings to `docs/research/BEHAVIORS.md`. This is your behavior bible �
 
 Right after the interaction sweep — before mapping topology — classify how much dynamic effect the page carries and pick a strategy. This is the step that keeps an effect-saturated site from collapsing the whole clone (see Principle 10).
 
-For Framer-generated pages, sticky scenes, reveal animations, or animated
-media, read [Framer and motion](references/framer-and-motion.md) before
-choosing a motion strategy.
+For sticky scenes, reveal animations, or animated media, on any platform, read
+[Framer and motion](references/framer-and-motion.md) before choosing a motion
+strategy.
 
 **Detect the animation stack.** Check the DOM and network/bundle for these signals and record each in `BEHAVIORS.md`:
 
@@ -801,14 +823,28 @@ comparison artifacts against the original:
    you read the same words, repeat with `--allow-hidden "<text>"`. Text inside
    images, video, canvas and embedded frames is not read; compare that by eye.
    On a page with heavy WebGL add `--drift 0`, or the run can take ten minutes.
-4. Compare section by section, top to bottom, at 1440px, then repeat at 390px.
-5. For each discrepancy found:
+4. Measure the widths in between. 1440px and 390px never show a layout that
+   changes at the wrong width. Repeat `npm run compare` with the `--widths` that
+   `npm run platform` printed, which are both sides of every change.
+5. Check that the clone stands alone:
+
+   ```bash
+   npm run platform -- --original <source-url> --clone <clone-url>
+   ```
+
+   Exit code `1` lists what it still uses of the original: files on its host or its
+   platform's, its analytics or chat, and forms that would send a visitor's data to
+   its owner. A clone can look perfect with all of these. Download the files, take
+   the scripts out, and give each form a demo handler. It never submits a form, so
+   read any script of the original you kept, and see where it sends.
+6. Compare section by section, top to bottom, at 1440px, then repeat at 390px.
+7. For each discrepancy found:
    - Check the component spec file — was the value extracted correctly?
    - If the spec was wrong: re-extract from browser MCP, update the spec, fix the component
    - If the spec was right but the builder got it wrong: fix the component to match the spec
-6. Test all interactive behaviors: scroll through the page, click every button/tab, hover over interactive elements
-7. Verify smooth scroll feels right, header transitions work, tab switching works, animations play
-8. Re-capture both comparison artifacts after the final correction; stale
+8. Test all interactive behaviors: scroll through the page, click every button/tab, hover over interactive elements
+9. Verify smooth scroll feels right, header transitions work, tab switching works, animations play
+10. Re-capture both comparison artifacts after the final correction; stale
    before-fix screenshots are not acceptance evidence.
 
 Compare at matching viewport height, scroll position, and interaction state
@@ -852,6 +888,8 @@ optional follow-up:
    build exits `0`. If a deliberate fallback makes that impossible, list each box
    left in `pixel-report.json` with its reason. A fresh `npm run compare:text`
    exits `0` too; list each deliberate change of text, such as a demo address.
+   So do `npm run compare` at the widths of `npm run platform`, and
+   `npm run platform -- --original <source-url> --clone <url>`.
    With a route list, `npm run routes -- --slug <slug> --clone <url>` exits `0` too.
 4. **Behavior evidence — page builds only:** repeat the interaction sweep against
    the clone and record any deliberate motion fallback in `BEHAVIORS.md`.
@@ -869,6 +907,7 @@ Before dispatching ANY builder agent, verify you can check every box. If you can
 - [ ] Spec file written to `docs/research/<slug>/components/<name>.spec.md` with ALL sections filled
 - [ ] Every CSS value in the spec is from `getComputedStyle()`, not estimated
 - [ ] Interaction model is identified and documented (static / click / scroll / time)
+- [ ] The platform recipe was read, and each trap it lists on this section is in the spec
 - [ ] For stateful components: every state's content and styles are captured
 - [ ] For scroll-driven components: trigger threshold, before/after styles, and transition are recorded
 - [ ] For hover states: before/after values and transition timing are recorded

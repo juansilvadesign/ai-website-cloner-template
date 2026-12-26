@@ -8,6 +8,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- Added platform recipes for Webflow, Framer and WordPress
+  (`.claude/skills/clone-website/references/`) and `npm run platform`
+  (`scripts/platform.mjs`), which tells what made a page, names the recipe, lists
+  the recipe's traps that are on that page, and finds the widths at which its
+  layout changes, so that the clone can be compared on both sides of each. With
+  `--clone` it rejects a clone that still uses the original: files on its host or
+  its platform's, its analytics, or a form that would send to its owner, which no
+  comparison of pixels or text can see. `npm run test:platform` proves both
 - Added `npm run routes` (`scripts/route-list.mjs`), which lists every page of a
   site before it is cloned. It follows links, reads the sitemap, scrolls, and
   presses buttons, because some sites have pages no link leads to. Later it checks

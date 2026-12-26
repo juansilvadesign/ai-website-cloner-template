@@ -2,7 +2,7 @@ Adapted from JCodesMore/ai-website-cloner-template v0.6.1 (MIT).
 
 # Framer and Motion
 
-Read this when Framer generates the source or motion affects a sticky scene,
+Read this when `npm run platform` answers Framer, or when motion affects a sticky scene,
 reveal, or media element. Extract behavior into the clone's component specs and
 `BEHAVIORS.md`; keep OpenDesign tokens as the styling source.
 
@@ -27,6 +27,30 @@ reveal, or media element. Extract behavior into the clone's component specs and
   cycle; a few objects pulsing together do not reproduce a sequence.
 - Visit supplied CMS routes and exercise each filter. Record the full grid
   states and card destinations, not only the first visible list.
+
+### What `npm run platform` points at
+
+When it answers Framer, it prints which of these are on the page, and the exact
+widths of the site: Framer leaves them in `<script id="__framer__breakpoints">`.
+They are often 1199 and 809, but each site can differ (1023 and 809).
+
+- **Repeated sections** (`.ssr-variant`): the server's HTML has one copy per width,
+  each with `hidden-<id>` classes for the widths where it does not show. Take the
+  text of a section from the copy that is visible, once, or it ends up twice. Build
+  one section that adapts.
+- **Entrance animations** (`data-framer-appear-id`): `initial`, `animate`, duration,
+  delay and spring of each one are in the JSON of
+  `<script id="__framer__appearAnimationsContent">`, under the same id. Use those
+  numbers. The inline `opacity:0.001` is the state before: never copy it alone.
+- **Layered pictures** (`data-framer-background-image-wrapper`): the picture is an
+  `<img>` laid behind the content, not a CSS background. Its address without
+  `scale-down-to` is the largest one.
+- **Custom cursor** (`data-framer-cursor`): only shows with a real pointer.
+- **Forms**: sent by Framer's own script, which the clone does not have. Give the
+  form a demo handler, and take the texts of its waiting, sent and error states.
+- **Videos**: take the file it really loads (`currentSrc`), and a poster if it has one.
+- **Badge** (`#__framer-badge-container`): "Made in Framer", only on free sites. Leave
+  it out and compare with `--hide "#__framer-badge-container"`.
 
 ## Match the motion driver
 

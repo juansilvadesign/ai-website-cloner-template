@@ -12,6 +12,8 @@ leave behind before an OpenDesign package or page clone can be accepted.
       explicit opt-in.
 - [ ] Resolve a compatible OpenDesign checkout through `OPEN_DESIGN_ROOT` or
       `--od-root`.
+- [ ] Run `npm run platform -- --original <url> --slug <slug>` and read the recipe it
+      names. Exit `2` means there is none: go on with the general steps.
 - [ ] Record the source URL, inspection date, browser, device scale, and any
       authentication or consent state that changes what is visible.
 
@@ -37,6 +39,7 @@ viewport widths:
 - [ ] Desktop: 1440px
 - [ ] Mobile: 390px
 - [ ] Tablet inspection: 768px (a final comparison composite is not required)
+- [ ] Both sides of every width that `npm run platform` printed
 - [ ] Sweep from mobile to beyond the desktop design; narrow around each
       responsive transition.
 - [ ] Dark/light theme variants when the target exposes them
@@ -234,6 +237,9 @@ Then run `npm run compare:text` with the same arguments. It adds
       be measured, which is not a pass.
 - [ ] For more than one page: `npm run routes -- --slug <slug> --clone <url>` exits
       `0`, and both comparisons were run for each page.
+- [ ] `npm run compare` also exits `0` at the `--widths` of `npm run platform`.
+- [ ] `npm run platform -- --original <url> --clone <url>` exits `0`: no file, script or
+      form of the clone still belongs to the original.
 - [ ] Every blue area was compared by eye.
 - [ ] Every `--allow-hidden` text was seen on the original after a click.
 

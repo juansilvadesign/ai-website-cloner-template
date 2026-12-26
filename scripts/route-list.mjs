@@ -36,7 +36,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
 import { gunzipSync } from 'node:zlib';
-import { CannotMeasure, EXIT, launch, numberOption, REPO_ROOT, runAsCommand, visit } from './lib/page-visit.mjs';
+import { CannotMeasure, EXIT, isBotCheck, launch, numberOption, REPO_ROOT, runAsCommand, visit } from './lib/page-visit.mjs';
 import { compareLists, localPath, matches, mayOpen, readLink, readRobots, readSitemap, readSkip } from './lib/routes.mjs';
 
 const NOWHERE = 'route-list-page-that-does-not-exist';
@@ -210,8 +210,7 @@ async function open(browser, url, width, options) {
   for (let attempt = 0; ; attempt++) {
     try {
       const page = await readPage(browser, url, width, options);
-      const checking = /^(?:just a moment|attention required|access denied|verifying you are human|checking your browser|vercel security checkpoint)/i.test(page.title ?? '');
-      return checking ? { refused: `answers with a bot check ("${page.title}")` } : page;
+      return isBotCheck(page.title) ? { refused: `answers with a bot check ("${page.title}")` } : page;
     } catch (error) {
       if (/Download is starting/.test(error.message)) return { file: true, at: url, links: [], unsettled: [] };
       if (error.status === 404 || error.status === 410) return { missing: `answers HTTP ${error.status}` };

@@ -79,14 +79,15 @@ async function visitWholePage(page, viewport, linksOnly) {
  * Visit `url` once and hand the settled page to `read`. Resolves to what `read`
  * returns, plus where the visit ended and how many elements each --hide removed.
  * `linksOnly` is for a reader that needs no measurable page: it may stay scrolled
- * down, or scroll inside a container.
+ * down, or scroll inside a container. `prepare` gets the page before it opens `url`.
  */
-export async function visit(browser, url, width, index, { settle, drift, hide, linksOnly = false }, read) {
+export async function visit(browser, url, width, index, { settle, drift, hide, linksOnly = false, prepare = () => {} }, read) {
   const phone = width <= PHONE_MAX;
   const viewport = { width, height: phone ? 844 : 900 };
   const context = await browser.newContext({ viewport, deviceScaleFactor: 1, isMobile: phone, hasTouch: phone });
   try {
     const page = await context.newPage();
+    prepare(page);
     let response;
     try {
       response = await page.goto(url, { waitUntil: 'load', timeout: 60_000 });
@@ -130,6 +131,10 @@ export function checkHidden(hide, original, clone) {
     if (clone.hidden[i] + original.hidden[i] === 0) throw new CannotMeasure(`--hide "${selector}" matches nothing on either page`);
   });
 }
+
+/** A page that checks the visitor instead of showing the site. */
+export const isBotCheck = (title = '') =>
+  /^(?:just a moment|attention required|access denied|verifying you are human|checking your browser|vercel security checkpoint)/i.test(title);
 
 /** One width that differs is enough to fail; a pass needs every width to pass. */
 export function overall(verdicts) {

@@ -196,7 +196,8 @@ Plain `npm run dev` is unchanged — hub at `/`, clones at `/<slug>/`.
 
 ## The workflow
 
-1. **Reconnaissance** — for more than one page, list them all first with
+1. **Reconnaissance** — run `npm run platform` and read the recipe it names, when
+   the page was made with Webflow, Framer or WordPress; for more than one page, list them all first with
    `npm run routes`; capture full-page 1440px and 390px references; inspect
    computed styles, content, assets, responsive changes, and every scroll,
    click, hover, and timed state.
@@ -210,8 +211,9 @@ Plain `npm run dev` is unchanged — hub at `/`, clones at `/<slug>/`.
 5. **Assembly** — compose sections, preserve server-rendered content, then add
    only the interactions the page needs.
 6. **Visual QA** — measure the final clone against the original at 1440px and
-   390px with `npm run compare`, check its text with `npm run compare:text`,
-   correct discrepancies, and rerun both.
+   390px and where its layout changes with `npm run compare`, check its text with
+   `npm run compare:text` and that it uses nothing of the original with
+   `npm run platform`, correct discrepancies, and rerun all three.
 7. **Acceptance** — rerun the design-system guard after the last edit, run the
    selected target's production check, and verify the visual and behavior
    evidence.
@@ -299,10 +301,13 @@ npm run lint                      # Astro/TypeScript lint
 npm run typecheck                 # Astro typecheck
 npm run typecheck:scripts         # Emitter/guard TypeScript check
 npm run check                     # Lint + all typechecks + Astro build
+npm run platform -- --original <url> --slug <slug>  # Which platform, which recipe
+npm run platform -- --original <url> --clone <url>  # Does the clone stand alone?
 npm run routes -- --original <url> --slug <slug>  # List every page of a site
 npm run routes -- --slug <slug> --clone <url>     # Does the clone have them all?
 npm run compare -- --original <url> --clone <url> --slug <slug>  # Measure a clone
 npm run compare:text -- --original <url> --clone <url> --slug <slug>  # Check its text
+npm run test:platform             # Prove that platform rejects dependent clones
 npm run test:routes               # Prove that routes rejects incomplete lists
 npm run test:compare              # Prove that compare rejects wrong clones
 npm run test:compare:text         # Prove that compare:text does too
