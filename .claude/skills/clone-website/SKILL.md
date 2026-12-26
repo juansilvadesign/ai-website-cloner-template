@@ -738,11 +738,24 @@ After all sections are built and merged, assemble the selected page:
 After assembly, do NOT declare the clone complete. Create durable side-by-side
 comparison artifacts against the original:
 
-1. Capture the original and clone at the same device scale, page state, and exact
-   viewport width. Use 1440px desktop and 390px mobile; capture the full page.
-2. Save the source captures and two composites under
-   `docs/design-references/<slug>/qa/`, including `comparison-1440.png` and
-   `comparison-390.png`. Each composite places the original and clone side-by-side.
+1. Measure it. Serve the production build (`npm run preview`, not `npm run dev`)
+   and run:
+
+   ```bash
+   npm run compare -- --original <source-url> --clone <clone-url> --slug <slug>
+   ```
+
+   It photographs both pages at 1440px and 390px, works out how much the original
+   changes by itself, and fails the clone only for what goes beyond that. Exit code
+   `0` match, `1` the clone differs, `2` could not be measured. **A `2` is not a
+   pass**: fix the reason it prints, or compare by hand and say so. If it does not
+   find `playwright-core`, set `PLAYWRIGHT_CORE` to the folder of an existing copy.
+2. It writes the captures, `comparison-1440.png` and `comparison-390.png` (original
+   and clone side-by-side), `diff-<width>.png` (red differs, blue was not judged)
+   and `pixel-report.json` to `docs/design-references/<slug>/qa/`. Start from the
+   listed boxes, topmost first: one wrong height shifts everything below it.
+   Look at the blue areas yourself; they move too much to be measured. Do not
+   raise `--threshold` or `--max-blind` to get a pass.
 3. Compare section by section, top to bottom, at 1440px, then repeat at 390px.
 4. For each discrepancy found:
    - Check the component spec file — was the value extracted correctly?
@@ -778,9 +791,9 @@ optional follow-up:
    `--build none` performs this gate at the end of Phase 2 and stops there.
 2. **Selected target — page builds only:** run `npm run check` for Astro or
    `DESIGN_SYSTEM_SLUG=<slug> npm run check:nextjs` for Next.js.
-3. **Visual evidence — page builds only:** confirm both
-   `comparison-1440.png` and `comparison-390.png` exist and reflect the final
-   build.
+3. **Visual evidence — page builds only:** a fresh `npm run compare` on the final
+   build exits `0`. If a deliberate fallback makes that impossible, list each box
+   left in `pixel-report.json` with its reason.
 4. **Behavior evidence — page builds only:** repeat the interaction sweep against
    the clone and record any deliberate motion fallback in `BEHAVIORS.md`.
 
@@ -850,8 +863,8 @@ When done, report:
 - Total spec files written (should match components)
 - Total assets downloaded (images, videos, SVGs, fonts)
 - Build status (the selected target's check result; N/A for `--build none`)
-- Paths to the final 1440px and 390px side-by-side QA artifacts, plus any
-  remaining discrepancies (N/A for `--build none`)
+- The `npm run compare` verdict per width, the paths to its 1440px and 390px
+  artifacts, the areas it could not judge, and any remaining discrepancies (N/A for `--build none`)
 - Motion tier (light / moderate / heavy) and any animations deferred or substituted with fallbacks
 - Any known gaps or limitations
 - Source-to-local route map, including reused pages and out-of-scope links

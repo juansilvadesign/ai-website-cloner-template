@@ -36,6 +36,8 @@
     "typecheck": "astro check",
     "typecheck:scripts": "tsc --ignoreConfig --noEmit --strict --skipLibCheck --module NodeNext --moduleResolution NodeNext --target ES2022 --types node scripts/emit-design-system.ts scripts/validate-design-system.ts",
     "check": "npm run lint && npm run typecheck && npm run typecheck:scripts && npm run build",
+    "compare": "node scripts/pixel-compare.mjs",
+    "test:compare": "node --test scripts/tests/pixel-diff.test.mjs scripts/tests/pixel-compare.test.mjs",
     "eject": "node scripts/eject-clone.mjs",
     "check:design-system": "tsx scripts/validate-design-system.ts",
     "check:nextjs": "npm --prefix templates/nextjs run check",
@@ -56,6 +58,7 @@
     "@typescript-eslint/parser": "^8.65.0",
     "eslint": "^10.8.0",
     "eslint-plugin-astro": "^3.0.1",
+    "sharp": "0.35.5",
     "tsx": "^4.23.1",
     "typescript": "^6.0.3"
   }

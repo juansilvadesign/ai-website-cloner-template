@@ -210,8 +210,9 @@ Builders receive the complete spec inline and do not browse the target.
 
 ## 7. Final visual QA
 
-After assembly, capture the original and clone at matching page state, device
-scale, viewport height, and exact widths. Create these final artifacts:
+After assembly, run `npm run compare -- --original <source-url> --clone <clone-url> --slug <slug>`
+against the production build. It captures both pages at matching device scale,
+viewport height, and exact widths, and writes these final artifacts:
 
 ```text
 docs/design-references/<slug>/qa/
@@ -221,7 +222,14 @@ docs/design-references/<slug>/qa/
   original-390.png
   clone-390.png
   comparison-390.png
+  diff-1440.png        # red differs, blue moves too much to be judged
+  diff-390.png
+  pixel-report.json
 ```
+
+- [ ] The command exits `0`. `1` means the clone differs; `2` means it could not
+      be measured, which is not a pass.
+- [ ] Every blue area was compared by eye.
 
 Each `comparison-*.png` places the original and clone side-by-side. Review every
 section top to bottom, fix the spec or implementation at the source, then

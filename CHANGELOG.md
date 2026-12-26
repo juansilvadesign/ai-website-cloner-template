@@ -8,6 +8,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- Added `npm run compare` (`scripts/pixel-compare.mjs`), a pixel comparison with a
+  noise margin. It photographs the original at least twice, measures what changes
+  by itself, and fails the clone only for differences beyond that, at 1440px and
+  390px. Photographs are spread in time, because motion driven by the clock looks
+  still otherwise, and a failure is confirmed with extra ones of both pages. A
+  page that refuses the visit, is blank, or moves too much is "could not be
+  measured" (exit code 2), never a match. `npm run test:compare` proves that it
+  rejects wrong clones, in a real browser. `sharp` is now a declared dev
+  dependency, at the version Astro already installed. `playwright-core` is not
+  declared yet: set `PLAYWRIGHT_CORE` to an existing copy
 - Added the **sales4law-com-br** clone (2026-11-28): `sales4law.com.br/`, a
   legal-marketing landing page for INSS lawyers (WebGL hero, GSAP-pinned
   WhatsApp scenes, a marquee and a city modal). The site is hand-written static

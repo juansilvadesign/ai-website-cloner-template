@@ -31,6 +31,10 @@ This is version 0.4.0 of a hard fork of [`JCodesMore/ai-website-cloner-template`
 - `npm run eject -- <slug> [target-dir]` — Copy one clone out as a standalone
   Astro project (`--force`, `--git`, `--dry-run`). Also the hub's dev-only
   **Use as template** button
+- `npm run compare -- --original <url> --clone <url> --slug <slug>` — Measure a
+  clone against the live original at 1440px and 390px, ignoring what the original
+  changes by itself. Exit `0` match, `1` differs, `2` could not be measured
+- `npm run test:compare` — Prove that `compare` rejects wrong clones
 - `npm run check:nextjs` — Validate the retained Next.js target
 - `npm run check:release` — Check Astro, the PsiAtiva reference package, and
   retained Next.js
