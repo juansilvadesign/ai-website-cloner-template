@@ -1,6 +1,7 @@
 /**
  * page-visit.mjs — open a page the way a visitor does, for the tools that
- * compare a clone with its original (pixel-compare.mjs, text-compare.mjs).
+ * compare a clone with its original (pixel-compare.mjs, text-compare.mjs) and
+ * the one that lists a site's pages (route-list.mjs).
  *
  * Whatever keeps a page from being measured is a CannotMeasure, which the tools
  * report as "inconclusive" and exit code 2, never as a match.
@@ -9,7 +10,7 @@
 import { join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
-const REPO_ROOT = fileURLToPath(new URL('../..', import.meta.url));
+export const REPO_ROOT = fileURLToPath(new URL('../..', import.meta.url));
 const PHONE_MAX = 767;
 export const EXIT = { pass: 0, fail: 1, inconclusive: 2 };
 export const LABEL = { pass: '✅ match', fail: '❌ differs', inconclusive: '⚠️  could not be measured' };
@@ -42,6 +43,10 @@ async function loadChromium() {
 /** Refuses a page compared with itself, then starts the browser. */
 export async function launchFor({ original, clone }) {
   if (new URL(original).href === new URL(clone).href) throw new CannotMeasure('original and clone are the same address');
+  return launch();
+}
+
+export async function launch() {
   const chromium = await loadChromium();
   return chromium.launch().catch((error) => {
     throw new CannotMeasure(`no browser (run: npx playwright-core install chromium): ${error.message.split('\n')[0]}`);
@@ -49,7 +54,7 @@ export async function launchFor({ original, clone }) {
 }
 
 /** Scroll like a visitor, so lazy images load and reveal animations run, then go back up. */
-async function visitWholePage(page, viewport) {
+async function visitWholePage(page, viewport, linksOnly) {
   await page.mouse.move(viewport.width / 2, viewport.height / 2);
   for (let step = 0, last = -1; step < 400; step++) {
     await page.mouse.wheel(0, Math.round(viewport.height * 0.7));
@@ -61,6 +66,7 @@ async function visitWholePage(page, viewport) {
     if (atEnd || (y === last && step > 5)) break;
     last = y;
   }
+  if (linksOnly) return;
   for (let attempt = 0; attempt < 20; attempt++) {
     await page.evaluate(() => window.scrollTo({ top: 0, left: 0, behavior: 'instant' }));
     await sleep(100);
@@ -72,8 +78,10 @@ async function visitWholePage(page, viewport) {
 /**
  * Visit `url` once and hand the settled page to `read`. Resolves to what `read`
  * returns, plus where the visit ended and how many elements each --hide removed.
+ * `linksOnly` is for a reader that needs no measurable page: it may stay scrolled
+ * down, or scroll inside a container.
  */
-export async function visit(browser, url, width, index, { settle, drift, hide }, read) {
+export async function visit(browser, url, width, index, { settle, drift, hide, linksOnly = false }, read) {
   const phone = width <= PHONE_MAX;
   const viewport = { width, height: phone ? 844 : 900 };
   const context = await browser.newContext({ viewport, deviceScaleFactor: 1, isMobile: phone, hasTouch: phone });
@@ -85,11 +93,11 @@ export async function visit(browser, url, width, index, { settle, drift, hide },
     } catch (error) {
       throw new CannotMeasure(`could not open ${url}: ${error.message.split('\n')[0]}`);
     }
-    if (response && !response.ok()) throw new CannotMeasure(`${url} answered HTTP ${response.status()}`);
+    if (response && !response.ok()) throw Object.assign(new CannotMeasure(`${url} answered HTTP ${response.status()}`), { status: response.status(), at: page.url() });
     // A page that polls never goes idle; the settle time below covers it.
     await page.waitForLoadState('networkidle', { timeout: 10_000 }).catch(() => {});
     await sleep(stagger(index, drift));
-    await visitWholePage(page, viewport);
+    await visitWholePage(page, viewport, linksOnly);
     await page.waitForFunction(() => [...document.images].every((image) => image.complete), null, { timeout: 15_000 }).catch(() => {});
     await page.evaluate(() => document.fonts.ready.then(() => true));
 
@@ -108,9 +116,9 @@ export async function visit(browser, url, width, index, { settle, drift, hide },
         /auto|scroll/.test(getComputedStyle(element).overflowY));
       return { height: root.scrollHeight, contentWidth: root.scrollWidth, inner: inner && root.scrollHeight <= innerHeight + 2 };
     });
-    if (size.inner) throw new CannotMeasure(`${url} scrolls inside an inner container, so only its first screen is visible`);
+    if (size.inner && !linksOnly) throw new CannotMeasure(`${url} scrolls inside an inner container, so only its first screen is visible`);
 
-    return { ...await read(page, size), finalUrl: page.url(), hidden: hidden.slice(1) };
+    return { ...await read(page, size, response), finalUrl: page.url(), hidden: hidden.slice(1) };
   } finally {
     await context.close();
   }

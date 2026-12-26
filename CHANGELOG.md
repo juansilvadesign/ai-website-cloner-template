@@ -8,6 +8,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- Added `npm run routes` (`scripts/route-list.mjs`), which lists every page of a
+  site before it is cloned. It follows links, reads the sitemap, scrolls, and
+  presses buttons, because some sites have pages no link leads to. Later it checks
+  the list against the site, and the clone against the list: missing pages, wrong
+  pages, broken links, links back to the original. An address it could not see is
+  exit code 2, never a complete list. It never signs in, touches a form or gets
+  around a block, respects robots.txt, and lets nothing be sent by an ordinary
+  button. `npm run test:routes` proves that it rejects incomplete lists
 - Added `npm run compare:text` (`scripts/text-compare.mjs`), which checks that a
   clone has exactly the text of its original: nothing lost, invented, reworded or
   moved. It reads visible and hidden text (closed accordions, phone menus, slides
@@ -24,8 +32,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   page that refuses the visit, is blank, or moves too much is "could not be
   measured" (exit code 2), never a match. `npm run test:compare` proves that it
   rejects wrong clones, in a real browser. `sharp` is now a declared dev
-  dependency, at the version Astro already installed. `playwright-core` is not
-  declared yet: set `PLAYWRIGHT_CORE` to an existing copy
+  dependency, at the version Astro already installed. `playwright-core`
+  is a dev dependency, pinned to 1.65.1
 - Added the **sales4law-com-br** clone (2026-11-28): `sales4law.com.br/`, a
   legal-marketing landing page for INSS lawyers (WebGL hero, GSAP-pinned
   WhatsApp scenes, a marquee and a city modal). The site is hand-written static

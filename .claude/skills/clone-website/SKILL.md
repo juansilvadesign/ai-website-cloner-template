@@ -15,6 +15,11 @@ Every run first emits and validates a portable **OpenDesign design system** at
 [Phase 2](#phase-2-emit-and-validate-the-design-system-always-on)). The optional page
 builder consumes that package; it never invents a parallel token source.
 
+This skill belongs to the cloner project and may be loaded from any folder through a
+link. Before anything else, resolve the real path of this file (`readlink -f`), go
+three folders up from `clone-website/` to the project root, and run every command and
+read every path below from there.
+
 Command surface:
 
 ```text
@@ -32,6 +37,8 @@ Before building, map every source URL to a local `/<slug>/…` route and record
 the route, component, asset, and spec files each page owns. Group pages from
 one origin under one slug and keep each source pathname beneath it. Treat query
 strings and fragments as states of a route unless inspection shows otherwise.
+When the user wants a whole site, or more than one page of it, `npm run routes`
+makes that map (see [The route list](#the-route-list-more-than-one-page)).
 For an existing clone at that slug, compare it with the live source and record
 which files and behavior can be reused. Resolve an unrequested collision with
 an authored route or asset before replacing it. Extend the clone's layout and
@@ -269,6 +276,30 @@ as overlays, smooth scrolling, cursor followers, and page transitions. Inspect
 root classes, globals, and loaded scripts; record library options, including
 Lenis or Locomotive Scroll (`.lenis`, `.locomotive-scroll`, or custom containers),
 in `BEHAVIORS.md`. Implement only after the static target foundation is green.
+
+### The Route List (more than one page)
+
+When the user asks for the site, or for several of its pages, list them before
+extracting any. A single page needs no list.
+
+```bash
+npm run routes -- --original <source-url> --slug <slug>
+```
+
+It opens the site as a visitor, follows links, presses buttons, reads the sitemap,
+and writes every page with its local route to `docs/research/<slug>/routes.json`.
+Exit code `0` complete, `1` a page is missing, `2` could not be settled. **A `2` is
+not a pass**: it names each address nobody saw. Show the user the list and agree on
+the scope, then record it with a reason, never by deleting a line:
+
+```bash
+npm run routes -- --slug <slug> --update --skip "/blog/*: the posts share one layout"
+```
+
+`--include /path` adds a page that nothing links to, or one that robots.txt asks
+robots not to open; use it only when the user names that page. Never sign in, solve
+a check, or look for another way into a page that refuses the visit: leave it out.
+Pages that only a form or a search leads to are not found; ask the user about them.
 
 ### Mandatory Interaction Sweep
 
@@ -749,7 +780,8 @@ comparison artifacts against the original:
    changes by itself, and fails the clone only for what goes beyond that. Exit code
    `0` match, `1` the clone differs, `2` could not be measured. **A `2` is not a
    pass**: fix the reason it prints, or compare by hand and say so. If it does not
-   find `playwright-core`, set `PLAYWRIGHT_CORE` to the folder of an existing copy.
+   find `playwright-core` or its browser, run `npm ci` and
+   `npx playwright-core install chromium`.
 2. It writes the captures, `comparison-1440.png` and `comparison-390.png` (original
    and clone side-by-side), `diff-<width>.png` (red differs, blue was not judged)
    and `pixel-report.json` to `docs/design-references/<slug>/qa/`. Start from the
@@ -787,6 +819,18 @@ then missing sections or layers, typography and wrapping, asset crop, spacing,
 and motion. Compare animated regions initially, while active, and once settled;
 include reverse scroll where it applies.
 
+When there is a route list, check that no page was forgotten:
+
+```bash
+npm run routes -- --slug <slug> --clone <url of the clone's home>
+npm run routes -- --slug <slug>
+```
+
+The first opens every listed page in the clone, and fails for one that is missing or
+shows another page, and for links that are broken, leave the clone, or still go to
+the original. The second visits the original again, in case it gained a page. Then
+run `compare` and `compare:text` for each page, not only for the home page.
+
 Exercise navigation between the clone's routes, the mobile menu, tab and
 accordion states, carousel boundaries, primary actions, and media controls.
 Check runtime errors, missing assets, and horizontal overflow separately from
@@ -808,6 +852,7 @@ optional follow-up:
    build exits `0`. If a deliberate fallback makes that impossible, list each box
    left in `pixel-report.json` with its reason. A fresh `npm run compare:text`
    exits `0` too; list each deliberate change of text, such as a demo address.
+   With a route list, `npm run routes -- --slug <slug> --clone <url>` exits `0` too.
 4. **Behavior evidence — page builds only:** repeat the interaction sweep against
    the clone and record any deliberate motion fallback in `BEHAVIORS.md`.
 

@@ -232,6 +232,8 @@ Then run `npm run compare:text` with the same arguments. It adds
 
 - [ ] Both commands exit `0`. `1` means the clone differs; `2` means it could not
       be measured, which is not a pass.
+- [ ] For more than one page: `npm run routes -- --slug <slug> --clone <url>` exits
+      `0`, and both comparisons were run for each page.
 - [ ] Every blue area was compared by eye.
 - [ ] Every `--allow-hidden` text was seen on the original after a click.
 

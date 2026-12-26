@@ -31,14 +31,18 @@ This is version 0.4.0 of a hard fork of [`JCodesMore/ai-website-cloner-template`
 - `npm run eject -- <slug> [target-dir]` — Copy one clone out as a standalone
   Astro project (`--force`, `--git`, `--dry-run`). Also the hub's dev-only
   **Use as template** button
+- `npm run routes -- --original <url> --slug <slug>` — List every page of a site
+  before cloning it. Later, with only `--slug`, check that the list is still
+  complete; with `--clone <url>`, that the clone has every page. Exit `0` complete,
+  `1` a page is missing, `2` could not be settled
 - `npm run compare -- --original <url> --clone <url> --slug <slug>` — Measure a
   clone against the live original at 1440px and 390px, ignoring what the original
   changes by itself. Exit `0` match, `1` differs, `2` could not be measured
 - `npm run compare:text -- --original <url> --clone <url> --slug <slug>` — Check
   that the clone has exactly the original's text, hidden text included. Same exit
   codes
-- `npm run test:compare` and `npm run test:compare:text` — Prove that both reject
-  wrong clones
+- `npm run test:routes`, `npm run test:compare` and `npm run test:compare:text` —
+  Prove that the three reject wrong lists and wrong clones
 - `npm run check:nextjs` — Validate the retained Next.js target
 - `npm run check:release` — Check Astro, the PsiAtiva reference package, and
   retained Next.js

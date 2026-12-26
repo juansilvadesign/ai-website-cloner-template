@@ -196,7 +196,8 @@ Plain `npm run dev` is unchanged — hub at `/`, clones at `/<slug>/`.
 
 ## The workflow
 
-1. **Reconnaissance** — capture full-page 1440px and 390px references; inspect
+1. **Reconnaissance** — for more than one page, list them all first with
+   `npm run routes`; capture full-page 1440px and 390px references; inspect
    computed styles, content, assets, responsive changes, and every scroll,
    click, hover, and timed state.
 2. **Design-system emission** — map evidence to OpenDesign slots, author the
@@ -298,8 +299,11 @@ npm run lint                      # Astro/TypeScript lint
 npm run typecheck                 # Astro typecheck
 npm run typecheck:scripts         # Emitter/guard TypeScript check
 npm run check                     # Lint + all typechecks + Astro build
+npm run routes -- --original <url> --slug <slug>  # List every page of a site
+npm run routes -- --slug <slug> --clone <url>     # Does the clone have them all?
 npm run compare -- --original <url> --clone <url> --slug <slug>  # Measure a clone
 npm run compare:text -- --original <url> --clone <url> --slug <slug>  # Check its text
+npm run test:routes               # Prove that routes rejects incomplete lists
 npm run test:compare              # Prove that compare rejects wrong clones
 npm run test:compare:text         # Prove that compare:text does too
 npm run eject -- <slug> [dir]     # Copy one clone out as a standalone project
