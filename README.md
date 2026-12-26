@@ -209,7 +209,8 @@ Plain `npm run dev` is unchanged — hub at `/`, clones at `/<slug>/`.
 5. **Assembly** — compose sections, preserve server-rendered content, then add
    only the interactions the page needs.
 6. **Visual QA** — measure the final clone against the original at 1440px and
-   390px with `npm run compare`, correct discrepancies, and rerun it.
+   390px with `npm run compare`, check its text with `npm run compare:text`,
+   correct discrepancies, and rerun both.
 7. **Acceptance** — rerun the design-system guard after the last edit, run the
    selected target's production check, and verify the visual and behavior
    evidence.
@@ -298,7 +299,9 @@ npm run typecheck                 # Astro typecheck
 npm run typecheck:scripts         # Emitter/guard TypeScript check
 npm run check                     # Lint + all typechecks + Astro build
 npm run compare -- --original <url> --clone <url> --slug <slug>  # Measure a clone
+npm run compare:text -- --original <url> --clone <url> --slug <slug>  # Check its text
 npm run test:compare              # Prove that compare rejects wrong clones
+npm run test:compare:text         # Prove that compare:text does too
 npm run eject -- <slug> [dir]     # Copy one clone out as a standalone project
 npm run check:design-system -- --brand psiativa
 npm run check:nextjs              # Retained Next lint + typecheck + build

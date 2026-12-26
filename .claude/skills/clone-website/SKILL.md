@@ -756,14 +756,27 @@ comparison artifacts against the original:
    listed boxes, topmost first: one wrong height shifts everything below it.
    Look at the blue areas yourself; they move too much to be measured. Do not
    raise `--threshold` or `--max-blind` to get a pass.
-3. Compare section by section, top to bottom, at 1440px, then repeat at 390px.
-4. For each discrepancy found:
+3. Check the text, with the same exit codes:
+
+   ```bash
+   npm run compare:text -- --original <source-url> --clone <clone-url> --slug <slug>
+   ```
+
+   It lists every word that was lost, invented, changed or moved, also in closed
+   accordions, menus and slides that are off screen. Fix them from the source,
+   never from memory. `hidden in the clone and never seen in the original` means
+   the original may only add that text after a click: open it there, and only if
+   you read the same words, repeat with `--allow-hidden "<text>"`. Text inside
+   images, video, canvas and embedded frames is not read; compare that by eye.
+   On a page with heavy WebGL add `--drift 0`, or the run can take ten minutes.
+4. Compare section by section, top to bottom, at 1440px, then repeat at 390px.
+5. For each discrepancy found:
    - Check the component spec file — was the value extracted correctly?
    - If the spec was wrong: re-extract from browser MCP, update the spec, fix the component
    - If the spec was right but the builder got it wrong: fix the component to match the spec
-5. Test all interactive behaviors: scroll through the page, click every button/tab, hover over interactive elements
-6. Verify smooth scroll feels right, header transitions work, tab switching works, animations play
-7. Re-capture both comparison artifacts after the final correction; stale
+6. Test all interactive behaviors: scroll through the page, click every button/tab, hover over interactive elements
+7. Verify smooth scroll feels right, header transitions work, tab switching works, animations play
+8. Re-capture both comparison artifacts after the final correction; stale
    before-fix screenshots are not acceptance evidence.
 
 Compare at matching viewport height, scroll position, and interaction state
@@ -793,7 +806,8 @@ optional follow-up:
    `DESIGN_SYSTEM_SLUG=<slug> npm run check:nextjs` for Next.js.
 3. **Visual evidence — page builds only:** a fresh `npm run compare` on the final
    build exits `0`. If a deliberate fallback makes that impossible, list each box
-   left in `pixel-report.json` with its reason.
+   left in `pixel-report.json` with its reason. A fresh `npm run compare:text`
+   exits `0` too; list each deliberate change of text, such as a demo address.
 4. **Behavior evidence — page builds only:** repeat the interaction sweep against
    the clone and record any deliberate motion fallback in `BEHAVIORS.md`.
 
@@ -863,7 +877,7 @@ When done, report:
 - Total spec files written (should match components)
 - Total assets downloaded (images, videos, SVGs, fonts)
 - Build status (the selected target's check result; N/A for `--build none`)
-- The `npm run compare` verdict per width, the paths to its 1440px and 390px
+- The `npm run compare` and `npm run compare:text` verdicts per width, the paths to its 1440px and 390px
   artifacts, the areas it could not judge, and any remaining discrepancies (N/A for `--build none`)
 - Motion tier (light / moderate / heavy) and any animations deferred or substituted with fallbacks
 - Any known gaps or limitations

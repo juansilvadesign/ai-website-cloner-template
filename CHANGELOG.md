@@ -8,6 +8,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- Added `npm run compare:text` (`scripts/text-compare.mjs`), which checks that a
+  clone has exactly the text of its original: nothing lost, invented, reworded or
+  moved. It reads visible and hidden text (closed accordions, phone menus, slides
+  off screen, CSS `content`, form fields, open shadow roots) and does not care how
+  the HTML cuts it up. Text the original changes by itself must match something it
+  showed; what cannot be settled is exit code 2, never a match.
+  `npm run test:compare:text` proves that it rejects wrong clones. The page visit
+  it shares with `npm run compare` moved to `scripts/lib/page-visit.mjs`
 - Added `npm run compare` (`scripts/pixel-compare.mjs`), a pixel comparison with a
   noise margin. It photographs the original at least twice, measures what changes
   by itself, and fails the clone only for differences beyond that, at 1440px and

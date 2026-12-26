@@ -34,7 +34,11 @@ This is version 0.4.0 of a hard fork of [`JCodesMore/ai-website-cloner-template`
 - `npm run compare -- --original <url> --clone <url> --slug <slug>` — Measure a
   clone against the live original at 1440px and 390px, ignoring what the original
   changes by itself. Exit `0` match, `1` differs, `2` could not be measured
-- `npm run test:compare` — Prove that `compare` rejects wrong clones
+- `npm run compare:text -- --original <url> --clone <url> --slug <slug>` — Check
+  that the clone has exactly the original's text, hidden text included. Same exit
+  codes
+- `npm run test:compare` and `npm run test:compare:text` — Prove that both reject
+  wrong clones
 - `npm run check:nextjs` — Validate the retained Next.js target
 - `npm run check:release` — Check Astro, the PsiAtiva reference package, and
   retained Next.js

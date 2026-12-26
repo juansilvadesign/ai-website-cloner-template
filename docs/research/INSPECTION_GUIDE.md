@@ -227,9 +227,13 @@ docs/design-references/<slug>/qa/
   pixel-report.json
 ```
 
-- [ ] The command exits `0`. `1` means the clone differs; `2` means it could not
+Then run `npm run compare:text` with the same arguments. It adds
+`original-<width>.txt`, `clone-<width>.txt` and `text-report.json`.
+
+- [ ] Both commands exit `0`. `1` means the clone differs; `2` means it could not
       be measured, which is not a pass.
 - [ ] Every blue area was compared by eye.
+- [ ] Every `--allow-hidden` text was seen on the original after a click.
 
 Each `comparison-*.png` places the original and clone side-by-side. Review every
 section top to bottom, fix the spec or implementation at the source, then

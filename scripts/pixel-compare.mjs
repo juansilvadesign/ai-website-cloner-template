@@ -37,117 +37,25 @@
  */
 
 import { mkdirSync, writeFileSync } from 'node:fs';
-import { dirname, join, resolve } from 'node:path';
-import { fileURLToPath, pathToFileURL } from 'node:url';
+import { join } from 'node:path';
 import { parseArgs } from 'node:util';
 import sharp from 'sharp';
+import {
+  CannotMeasure, checkHidden, COMMON_FLAGS, commonOptions, EXIT, LABEL, launchFor, numberOption, overall, runAsCommand, visit,
+} from './lib/page-visit.mjs';
 import { DEFAULTS, heatmap, judge, sideBySide } from './lib/pixel-diff.mjs';
-
-const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const PHONE_MAX = 767;
-/**
- * Motion driven by the time since loading looks still if every photograph is
- * taken equally long after loading. So each one waits a different while; golden
- * ratio steps spread any number of them evenly. The wait comes BEFORE the scroll:
- * many pages freeze a section once it is off screen, and only a later visit
- * freezes it at another point.
- */
-const stagger = (index, drift) => Math.round(((index * 0.618034) % 1) * drift);
-const EXIT = { pass: 0, fail: 1, inconclusive: 2 };
-
-/** The page could not be measured. Always reported as "inconclusive", never as a match. */
-export class CannotMeasure extends Error {}
-
-/** The project's own playwright-core, or the copy PLAYWRIGHT_CORE points at. */
-async function loadChromium() {
-  const from = process.env.PLAYWRIGHT_CORE;
-  try {
-    const module = await import(from ? pathToFileURL(join(resolve(from), 'index.mjs')).href : 'playwright-core');
-    return module.chromium;
-  } catch (error) {
-    if (error.code !== 'ERR_MODULE_NOT_FOUND') throw error;
-    throw new CannotMeasure(`playwright-core not found${from ? ` in ${from}` : ''}. Install it, or set PLAYWRIGHT_CORE to the folder of an existing copy`);
-  }
-}
-
-const sleep = (ms) => new Promise((done) => setTimeout(done, ms));
 
 // ---------------------------------------------------------------- capture
 
-/** Scroll like a visitor, so lazy images load and reveal animations run, then go back up. */
-async function visitWholePage(page, viewport) {
-  await page.mouse.move(viewport.width / 2, viewport.height / 2);
-  for (let step = 0, last = -1; step < 400; step++) {
-    await page.mouse.wheel(0, Math.round(viewport.height * 0.7));
-    await sleep(120);
-    const y = await page.evaluate(() => window.scrollY);
-    const atEnd = await page.evaluate(
-      () => window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2,
-    );
-    if (atEnd || (y === last && step > 5)) break;
-    last = y;
-  }
-  for (let attempt = 0; attempt < 20; attempt++) {
-    await page.evaluate(() => window.scrollTo({ top: 0, left: 0, behavior: 'instant' }));
-    await sleep(100);
-    if ((await page.evaluate(() => window.scrollY)) === 0) return;
-  }
-  throw new CannotMeasure('the page did not scroll back to the top');
-}
-
-async function photograph(browser, url, width, index, { settle, drift, hide }) {
-  const phone = width <= PHONE_MAX;
-  const viewport = { width, height: phone ? 844 : 900 };
-  const context = await browser.newContext({ viewport, deviceScaleFactor: 1, isMobile: phone, hasTouch: phone });
-  try {
-    const page = await context.newPage();
-    let response;
-    try {
-      response = await page.goto(url, { waitUntil: 'load', timeout: 60_000 });
-    } catch (error) {
-      throw new CannotMeasure(`could not open ${url}: ${error.message.split('\n')[0]}`);
-    }
-    if (response && !response.ok()) throw new CannotMeasure(`${url} answered HTTP ${response.status()}`);
-    // A page that polls never goes idle; the settle time below covers it.
-    await page.waitForLoadState('networkidle', { timeout: 10_000 }).catch(() => {});
-    await sleep(stagger(index, drift));
-    await visitWholePage(page, viewport);
-    await page.waitForFunction(() => [...document.images].every((image) => image.complete), null, { timeout: 15_000 }).catch(() => {});
-    await page.evaluate(() => document.fonts.ready.then(() => true));
-
-    const hidden = await page.evaluate((selectors) => selectors.map((selector) => {
-      const found = document.querySelectorAll(selector);
-      for (const element of found) element.style.setProperty('display', 'none', 'important');
-      return found.length;
-    }), ['astro-dev-toolbar', ...hide]);
-    await sleep(settle);
-
-    const size = await page.evaluate(() => {
-      const root = document.documentElement;
-      const inner = [...document.querySelectorAll('body, body *')].some((element) =>
-        element.scrollHeight > element.clientHeight + innerHeight / 2 &&
-        element.clientHeight > innerHeight * 0.8 && element.clientWidth > innerWidth * 0.8 &&
-        /auto|scroll/.test(getComputedStyle(element).overflowY));
-      return { height: root.scrollHeight, contentWidth: root.scrollWidth, inner: inner && root.scrollHeight <= innerHeight + 2 };
-    });
-    if (size.inner) throw new CannotMeasure(`${url} scrolls inside an inner container, so only its first screen is visible`);
-
+function photograph(browser, url, width, index, options) {
+  return visit(browser, url, width, index, options, async (page, size) => {
     const png = await page.screenshot({ fullPage: true, animations: 'disabled', clip: { x: 0, y: 0, width, height: size.height } });
     const { data, info } = await sharp(png, { limitInputPixels: false }).removeAlpha().toColourspace('srgb').raw().toBuffer({ resolveWithObject: true });
     if (info.width !== width || info.height !== size.height || info.channels !== 3) {
       throw new CannotMeasure(`unexpected screenshot of ${url}: ${info.width}×${info.height}, expected ${width}×${size.height}`);
     }
-    return {
-      width,
-      height: info.height,
-      data,
-      finalUrl: page.url(),
-      overflow: Math.max(0, size.contentWidth - width),
-      hidden: hidden.slice(1),
-    };
-  } finally {
-    await context.close();
-  }
+    return { width, height: info.height, data, overflow: Math.max(0, size.contentWidth - width) };
+  });
 }
 
 /** Both pages blank would be a perfect match, so a flat original is refused. */
@@ -171,9 +79,7 @@ async function compareWidth(browser, width, options) {
   while (originals.length < shots) originals.push(await photograph(browser, original, width, originals.length, options));
 
   if (originals.some(isFlat)) throw new CannotMeasure('the original is a single flat colour: nothing to compare');
-  hide.forEach((selector, i) => {
-    if (cloned.hidden[i] + originals[0].hidden[i] === 0) throw new CannotMeasure(`--hide "${selector}" matches nothing on either page`);
-  });
+  checkHidden(hide, originals[0], cloned);
 
   let result = judge(originals, clones, options.limits);
   for (let extra = 0; extra < confirm && result.verdict === 'fail'; extra++) {
@@ -219,11 +125,7 @@ export async function comparePages(input) {
   let browser;
   try {
     if (!(options.shots >= 2)) throw new CannotMeasure('--shots must be 2 or more: one photograph cannot show what moves');
-    if (new URL(options.original).href === new URL(options.clone).href) throw new CannotMeasure('original and clone are the same address');
-    const chromium = await loadChromium();
-    browser = await chromium.launch().catch((error) => {
-      throw new CannotMeasure(`no browser (run: npx playwright-core install chromium): ${error.message.split('\n')[0]}`);
-    });
+    browser = await launchFor(options);
     report.browser = `chromium ${browser.version()}`;
     for (const width of options.widths) {
       try {
@@ -233,9 +135,7 @@ export async function comparePages(input) {
         report.widths.push({ width, verdict: 'inconclusive', reason: error.message });
       }
     }
-    const verdicts = report.widths.map((entry) => entry.verdict);
-    report.verdict = verdicts.includes('fail') ? 'fail'
-      : verdicts.length > 0 && verdicts.every((verdict) => verdict === 'pass') ? 'pass' : 'inconclusive';
+    report.verdict = overall(report.widths.map((entry) => entry.verdict));
   } catch (error) {
     report.reason = error.message;
     if (!(error instanceof CannotMeasure)) throw error;
@@ -249,7 +149,6 @@ export async function comparePages(input) {
 // ---------------------------------------------------------------- command line
 
 const percent = (share) => `${(share * 100).toFixed(share > 0 && share < 0.001 ? 3 : 1)}%`;
-const LABEL = { pass: '✅ match', fail: '❌ differs', inconclusive: '⚠️  could not be measured' };
 
 function describe(report, out) {
   const lines = [];
@@ -280,44 +179,20 @@ function describe(report, out) {
 async function main() {
   const { values } = parseArgs({
     options: {
-      original: { type: 'string' }, clone: { type: 'string' }, slug: { type: 'string' }, out: { type: 'string' },
-      widths: { type: 'string', default: '1440,390' }, shots: { type: 'string', default: '2' },
-      confirm: { type: 'string', default: '3' },
-      settle: { type: 'string', default: '1000' }, drift: { type: 'string', default: '6000' }, hide: { type: 'string', multiple: true, default: [] },
+      ...COMMON_FLAGS,
+      shots: { type: 'string', default: '2' },
       threshold: { type: 'string', default: String(DEFAULTS.threshold) },
       'max-blind': { type: 'string', default: String(DEFAULTS.maxBlind * 100) },
     },
   });
-  if (!values.original || !values.clone || !(values.slug || values.out)) {
-    throw new CannotMeasure('usage: npm run compare -- --original <url> --clone <url> --slug <slug>');
-  }
-  if (values.slug && !/^[a-z0-9][a-z0-9-]*$/.test(values.slug)) throw new CannotMeasure(`not a slug: ${values.slug}`);
-  const number = (name, text, min) => {
-    const value = Number(text);
-    if (text.trim() === '' || !Number.isFinite(value) || value < min) throw new CannotMeasure(`--${name}: "${text}" is not valid`);
-    return value;
-  };
-  const out = values.out ? resolve(values.out) : join(REPO_ROOT, 'docs/design-references', values.slug, 'qa');
+  const options = commonOptions(values, 'compare');
   const report = await comparePages({
-    original: values.original,
-    clone: values.clone,
-    out,
-    widths: values.widths.split(',').map((width) => number('widths', width, 200)),
-    shots: number('shots', values.shots, 2),
-    confirm: number('confirm', values.confirm, 0),
-    settle: number('settle', values.settle, 0),
-    drift: number('drift', values.drift, 0),
-    hide: values.hide,
-    limits: { threshold: number('threshold', values.threshold, 0), maxBlind: number('max-blind', values['max-blind'], 0) / 100 },
+    ...options,
+    shots: numberOption('shots', values.shots, 2),
+    limits: { threshold: numberOption('threshold', values.threshold, 0), maxBlind: numberOption('max-blind', values['max-blind'], 0) / 100 },
   });
-  console.log(describe(report, out));
+  console.log(describe(report, options.out));
   return EXIT[report.verdict];
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
-  // Any crash is a 2 as well: Node's own exit code 1 would read as "the clone differs".
-  main().then((code) => { process.exitCode = code; }, (error) => {
-    console.error(error instanceof CannotMeasure || error.code?.startsWith('ERR_PARSE_ARGS') ? error.message : error);
-    process.exitCode = EXIT.inconclusive;
-  });
-}
+runAsCommand(import.meta.url, main);
