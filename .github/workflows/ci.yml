@@ -65,3 +65,37 @@ jobs:
 
       - name: Check retained Next.js target
         run: npm run check:nextjs
+
+  # The tools that judge a clone are only worth something while they still reject
+  # a wrong one, in a real browser.
+  clone-tools:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install the browser
+        run: npx playwright-core install --with-deps chromium
+
+      - name: Platform check rejects clones that use the original
+        run: npm run test:platform
+
+      - name: Route list rejects incomplete lists
+        run: npm run test:routes
+
+      - name: Pixel comparison rejects wrong clones
+        run: npm run test:compare
+
+      - name: Text comparison rejects wrong clones
+        run: npm run test:compare:text
